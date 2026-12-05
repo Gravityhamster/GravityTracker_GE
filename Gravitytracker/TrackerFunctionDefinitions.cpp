@@ -4660,6 +4660,9 @@ bool DoLoad(std::string loaded_file_name)
     // Stop playback
     StopAllChannels();
     pause_song = true;
+    // Umute all channels
+    for (int c = 0; c < channelcount; c++)
+        channellist[c].muted = false;
 
     // Test if the file exists
     if (!FileExists(loaded_file_name))

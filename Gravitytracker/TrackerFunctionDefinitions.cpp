@@ -1096,7 +1096,7 @@ void DrawSongUI(int off_x, int off_y)
     {
         std::string tempstr = std::to_string(i + off_x);
         tempstr.insert(tempstr.begin(), 2 - tempstr.size(), '0');
-        geptr->DrawTextString(5 + i * 5, 2, geptr->entity, "CH" + tempstr, header_text_a);
+        geptr->DrawTextString(5 + i * 5, 2, geptr->entity, "CH" + tempstr, !channellist[i + off_x].muted ? header_text_a : header_red_text_a);
     }
 
     //Draw the song grid
@@ -2649,6 +2649,13 @@ void EditorControl()
                 }
                 // Start the playing thread
                 StartSequenceThread();
+            }
+
+            // Handle mute button
+            if (inp->is_select_pressed() && inp->doubleclick)
+            {
+                // Mute/unmute currently hovering channel
+				channellist[cursor_x + offset_x].muted = !channellist[cursor_x + offset_x].muted;
             }
 
             // Modify value

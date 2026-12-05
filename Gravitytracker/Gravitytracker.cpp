@@ -92,9 +92,10 @@ channelsequencer channellist[channelcount];
 
 // Tracker colors
 color primary_text_a = { {255, 255, 255}, {0, 0, 0} };
-color header_text_a = { {255, 255, 255}, {0, 0, 100} };
+color header_text_a = { {255, 255, 255}, {0, 0, 200} };
+color header_red_text_a = { {255, 255, 255}, {200, 0, 0} };
 color primary_text_b = { {0, 0, 0}, {255, 255, 255} };
-color header_text_b = { {0, 0, 100}, {255, 255, 255} };
+color header_text_b = { {0, 0, 200}, {255, 255, 255} };
 color body_text_a = { {255, 255, 255}, {0, 0, 0} };
 color body_text_b = { {0, 0, 0}, {255, 255, 255} };
 

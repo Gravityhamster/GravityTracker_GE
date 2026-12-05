@@ -528,6 +528,7 @@ public:
     std::atomic<int> playing_freq = -9999;
     std::atomic<int> playing_instrument = -1;
     std::atomic<bool> cant_play = false;
+    std::atomic<bool> muted = false;
     std::atomic<int> delay_ticks = 0;
     std::atomic<int> delay_tick_offsetter = 0;
     std::atomic<int> catchup_ticks = 0;
@@ -614,6 +615,12 @@ public:
     // int start_point : Where to start in the channel's chain list
     bool init_song_play(int start_point)
     {
+        if (muted)
+        {
+            cant_play = true;
+            return cant_play;
+        }
+
         chain_ptr = start_point;
         phrase_ptr = 0;
         step_ptr = 0;
@@ -778,6 +785,7 @@ private:
 // Tracker colors --
 extern color primary_text_a;
 extern color header_text_a;
+extern color header_red_text_a;
 extern color primary_text_b;
 extern color header_text_b;
 extern color body_text_a;

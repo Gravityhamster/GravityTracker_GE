@@ -2976,7 +2976,7 @@ void EditorControl()
                     for (int x = sx; x <= ex; x++)
                     {
                         // Add the new entry
-                        multi_select_clipboard[y - sy].push_back(songgrid[y + offset_y][x + offset_x]);
+                        multi_select_clipboard[y - sy].push_back(songgrid[y][x]);
                     }
                 }
 				// Loop through each cell in the selection box and delete it 
@@ -2985,7 +2985,7 @@ void EditorControl()
                     for (int x = sx; x <= ex; x++)
                     {
                         // Delete the entry
-                        songgrid[y + offset_y][x + offset_x] = -1;
+                        songgrid[y][x] = -1;
                     }
                 }
 				// Pull all values below up the amount that the selection box was tall (ey - sy + 1)
@@ -3023,7 +3023,7 @@ void EditorControl()
                     for (int x = sx; x <= ex; x++)
                     {
                         // Add the new entry
-                        multi_select_clipboard[y - sy].push_back(songgrid[y + offset_y][x + offset_x]);
+                        multi_select_clipboard[y - sy].push_back(songgrid[y][x]);
                     }
                 }
             }
@@ -3351,9 +3351,9 @@ void EditorControl()
                     {
                         // Add the new entry
                         if (x == 0)
-                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr[y + chain_offset_y]);
+                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr[y]);
                         else
-                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr_transpose[y + chain_offset_y]);
+                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr_transpose[y]);
                     }
                 }
                 // Loop through each cell in the selection box and delete it
@@ -3363,9 +3363,9 @@ void EditorControl()
                     {
                         // Delete the entry
                         if (x == 0)
-                            chainlist[open_chain]->arr[y + chain_offset_y] = -1;
+                            chainlist[open_chain]->arr[y] = -1;
                         else
-                            chainlist[open_chain]->arr[y + chain_offset_y] = 0;
+                            chainlist[open_chain]->arr[y] = 0;
                     }
                 }
                 // Pull all values below up the amount that the selection box was tall (ey - sy + 1)
@@ -3416,9 +3416,9 @@ void EditorControl()
                     {
                         // Add the new entry
                         if (x == 0)
-                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr[y + chain_offset_y]);
+                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr[y]);
                         else
-                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr_transpose[y + chain_offset_y]);
+                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr_transpose[y]);
                     }
                 }
             }
@@ -3877,7 +3877,7 @@ void EditorControl()
                     for (int x = sx; x <= ex; x++)
                     {
                         // Add the new entry
-                        multi_select_clipboard[y - sy].push_back(phraselist[open_phrase]->arr[y + phrase_offset_y][x]);
+                        multi_select_clipboard[y - sy].push_back(phraselist[open_phrase]->arr[y][x]);
                     }
                 }
                 // Loop through each cell in the selection box and delete it 
@@ -3924,7 +3924,7 @@ void EditorControl()
                     for (int x = sx; x <= ex; x++)
                     {
                         // Add the new entry
-                        multi_select_clipboard[y - sy].push_back(phraselist[open_phrase]->arr[y + phrase_offset_y][x]);
+                        multi_select_clipboard[y - sy].push_back(phraselist[open_phrase]->arr[y][x]);
                     }
                 }
             }
@@ -4941,7 +4941,7 @@ void EditorControl()
                 for (int x = sx; x <= ex; x++)
                 {
                     // Add the new entry
-                    multi_select_clipboard[y - sy].push_back(tablelist[open_table]->arr[y + table_offset_y][x]);
+                    multi_select_clipboard[y - sy].push_back(tablelist[open_table]->arr[y][x]);
                 }
             }
             // Loop through each cell in the selection box and delete it 
@@ -4950,7 +4950,7 @@ void EditorControl()
                 for (int x = sx; x <= ex; x++)
                 {
                     // Delete the entry
-                    tablelist[open_table]->arr[y + table_offset_y][x] = x == 0 ? 0 : -1;
+                    tablelist[open_table]->arr[y][x] = x == 0 ? 0 : -1;
                 }
             }
             // Pull all values below up the amount that the selection box was tall (ey - sy + 1)
@@ -4988,7 +4988,7 @@ void EditorControl()
                 for (int x = sx; x <= ex; x++)
                 {
                     // Add the new entry
-                    multi_select_clipboard[y - sy].push_back(tablelist[open_table]->arr[y + table_offset_y][x]);
+                    multi_select_clipboard[y - sy].push_back(tablelist[open_table]->arr[y][x]);
                 }
             }
         }

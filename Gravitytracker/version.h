@@ -3,7 +3,7 @@
 #define VERSION_MAJOR 0
 #define VERSION_MINOR 0
 #define VERSION_PATCH 9
-#define VERSION_BUILD 2
+#define VERSION_BUILD 7
 
 // Macro to convert numbers to strings
 #define STRINGIZE2(s) #s

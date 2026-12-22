@@ -2873,15 +2873,18 @@ void EditorControl()
 					int cw = multi_select_clipboard[0].size();
 					int ch = multi_select_clipboard.size();
                     // Insert a blank space vertically for the pasted values
-                    for (int y = rowcount - 1; y >= cursor_y + offset_y; y--)
+                    if (!inp->is_shift_down())
                     {
-						for (int x = 0; x < cw; x++)
-						{
-                            if (y < (cursor_y + offset_y) + ch)
-								songgrid[y][x + cursor_x + offset_x] = -1;
-							else if (y - ch >= 0)
-								songgrid[y][x + cursor_x + offset_x] = songgrid[y - ch][x + cursor_x + offset_x];
-						}
+                        for (int y = rowcount - 1; y >= cursor_y + offset_y; y--)
+                        {
+						    for (int x = 0; x < cw; x++)
+						    {
+                                if (y < (cursor_y + offset_y) + ch)
+								    songgrid[y][x + cursor_x + offset_x] = -1;
+							    else if (y - ch >= 0)
+								    songgrid[y][x + cursor_x + offset_x] = songgrid[y - ch][x + cursor_x + offset_x];
+						    }
+                        }
                     }
 					// Paste the clipboard values into the songgrid
                     for (int y = 0; y < ch; y++)
@@ -3198,23 +3201,26 @@ void EditorControl()
                     int cw = multi_select_clipboard[0].size();
                     int ch = multi_select_clipboard.size();
                     // Insert a blank space vertically for the pasted values
-                    for (int y = chain::length - 1; y >= cursor_y + chain_offset_y; y--)
+                    if (!inp->is_shift_down())
                     {
-                        for (int x = 0; x < cw; x++)
+                        for (int y = chain::length - 1; y >= cursor_y + chain_offset_y; y--)
                         {
-                            if (y < (cursor_y + chain_offset_y) + ch)
+                            for (int x = 0; x < cw; x++)
                             {
-                                if (x + cursor_x == 0)
-                                    chainlist[open_chain]->arr[y] = -1;
-                                else
-                                    chainlist[open_chain]->arr_transpose[y] = -1;
-                            }
-                            else if (y - ch >= 0)
-                            {
-                                if (x + cursor_x == 0)
-                                    chainlist[open_chain]->arr[y] = chainlist[open_chain]->arr[y - ch];
-                                else
-                                    chainlist[open_chain]->arr_transpose[y] = chainlist[open_chain]->arr_transpose[y - ch];
+                                if (y < (cursor_y + chain_offset_y) + ch)
+                                {
+                                    if (x + cursor_x == 0)
+                                        chainlist[open_chain]->arr[y] = -1;
+                                    else
+                                        chainlist[open_chain]->arr_transpose[y] = -1;
+                                }
+                                else if (y - ch >= 0)
+                                {
+                                    if (x + cursor_x == 0)
+                                        chainlist[open_chain]->arr[y] = chainlist[open_chain]->arr[y - ch];
+                                    else
+                                        chainlist[open_chain]->arr_transpose[y] = chainlist[open_chain]->arr_transpose[y - ch];
+                                }
                             }
                         }
                     }
@@ -3617,14 +3623,17 @@ void EditorControl()
                     int cw = multi_select_clipboard[0].size();
                     int ch = multi_select_clipboard.size();
                     // Insert a blank space vertically for the pasted values
-                    for (int y = phrase::len_y - 1; y >= cursor_y + phrase_offset_y; y--)
+                    if (!inp->is_shift_down())
                     {
-                        for (int x = 0; x < cw; x++)
+                        for (int y = phrase::len_y - 1; y >= cursor_y + phrase_offset_y; y--)
                         {
-                            if (y < (cursor_y + phrase_offset_y) + ch)
-                                phraselist[open_phrase]->arr[y][x + cursor_x] = -1;
-                            else if (y - ch >= 0)
-                                phraselist[open_phrase]->arr[y][x + cursor_x] = phraselist[open_phrase]->arr[y - ch][x + cursor_x];
+                            for (int x = 0; x < cw; x++)
+                            {
+                                if (y < (cursor_y + phrase_offset_y) + ch)
+                                    phraselist[open_phrase]->arr[y][x + cursor_x] = -1;
+                                else if (y - ch >= 0)
+                                    phraselist[open_phrase]->arr[y][x + cursor_x] = phraselist[open_phrase]->arr[y - ch][x + cursor_x];
+                            }
                         }
                     }
                     // Paste the clipboard values into the songgrid
@@ -4761,14 +4770,17 @@ void EditorControl()
                 int cw = multi_select_clipboard[0].size();
                 int ch = multi_select_clipboard.size();
                 // Insert a blank space vertically for the pasted values
-                for (int y = table::len_y - 1; y >= cursor_y + table_offset_y; y--)
+                if (!inp->is_shift_down())
                 {
-                    for (int x = 0; x < cw; x++)
+                    for (int y = table::len_y - 1; y >= cursor_y + table_offset_y; y--)
                     {
-                        if (y < (cursor_y + table_offset_y) + ch)
-                            tablelist[open_table]->arr[y][x + cursor_x] = -1;
-                        else if (y - ch >= 0)
-                            tablelist[open_table]->arr[y][x + cursor_x] = tablelist[open_table]->arr[y - ch][x + cursor_x];
+                        for (int x = 0; x < cw; x++)
+                        {
+                            if (y < (cursor_y + table_offset_y) + ch)
+                                tablelist[open_table]->arr[y][x + cursor_x] = -1;
+                            else if (y - ch >= 0)
+                                tablelist[open_table]->arr[y][x + cursor_x] = tablelist[open_table]->arr[y - ch][x + cursor_x];
+                        }
                     }
                 }
                 // Paste the clipboard values into the songgrid

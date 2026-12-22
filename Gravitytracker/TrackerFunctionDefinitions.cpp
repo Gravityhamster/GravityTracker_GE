@@ -1105,7 +1105,17 @@ void DrawSongUI(int off_x, int off_y)
         for (int x = 0; x < w && x + off_x < channelcount; x++)
         {
             // Is the cursor currently hovering this cell? Set color accordingly
-            color thiscolor = (x == cursor_x && y == cursor_y ? primary_text_b : primary_text_a);
+            color thiscolor = (
+                /* Condition: */
+                    (x == cursor_x && y == cursor_y) || 
+                    (multi_select && x + off_x >= SDL_min(multi_select_start_x, cursor_x + off_x) && x + off_x <= SDL_max(multi_select_start_x, cursor_x + off_x) &&
+                        y + off_y >= SDL_min(multi_select_start_y,cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+                /* True */
+                    ? primary_text_b : 
+                /* False */
+                    primary_text_a
+                );
+
             // Get the current song grid value
             int chain = songgrid[y + off_y][x + off_x];
             if (chain == -1)
@@ -1183,8 +1193,26 @@ void DrawChainUI(int off_y)
     for (int y = 0; y < h && y + off_y < rowcount; y++)
     {
         // Is the cursor currently hovering this cell? Set color accordingly
-        color thiscolor = (0 == cursor_x && y == cursor_y ? primary_text_b : primary_text_a);
-        color thiscolor_t = (1 == cursor_x && y == cursor_y ? primary_text_b : primary_text_a);
+        color thiscolor = (
+            /* Condition: */
+            (0 == cursor_x && y == cursor_y) ||
+            (multi_select && 0 >= SDL_min(multi_select_start_x, cursor_x) && 0 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
+        color thiscolor_t = (
+            /* Condition: */
+            (1 == cursor_x && y == cursor_y) ||
+            (multi_select && 1 >= SDL_min(multi_select_start_x, cursor_x) && 1 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current chain grid value
         int chain = chainlist[open_chain]->arr[y + off_y];
@@ -1332,8 +1360,19 @@ void DrawPhraseUI(int off_y)
     //Draw the phrase grid
     for (int y = 0; y < h && y + off_y < rowcount; y++)
     {
+        color thiscolor;
+
         // Note -
-        auto thiscolor = cursor_y == y && cursor_x == 0 ? primary_text_b : primary_text_a;
+        thiscolor = (
+                /* Condition: */
+                    (0 == cursor_x && y == cursor_y) || 
+                    (multi_select && 0 >= SDL_min(multi_select_start_x, cursor_x) && 0 <= SDL_max(multi_select_start_x, cursor_x) &&
+                        y + off_y >= SDL_min(multi_select_start_y,cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+                /* True */
+                    ? primary_text_b : 
+                /* False */
+                    primary_text_a
+                );
 
         // Get the current phrase grid value
         int note = phraselist[open_phrase]->arr[y + off_y][0];
@@ -1349,7 +1388,16 @@ void DrawPhraseUI(int off_y)
         }
 
         // Instrument -
-        thiscolor = cursor_y == y && cursor_x == 1 ? primary_text_b : primary_text_a;
+        thiscolor = (
+            /* Condition: */
+            (1 == cursor_x && y == cursor_y) ||
+            (multi_select && 1 >= SDL_min(multi_select_start_x, cursor_x) && 1 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current phrase grid value
         int instr = phraselist[open_phrase]->arr[y + off_y][1];
@@ -1380,7 +1428,16 @@ void DrawPhraseUI(int off_y)
         }
 
         // FX1 -
-        thiscolor = cursor_y == y && cursor_x == 2 ? header_text_b : header_text_a;
+        thiscolor = (
+            /* Condition: */
+            (2 == cursor_x && y == cursor_y) ||
+            (multi_select && 2 >= SDL_min(multi_select_start_x, cursor_x) && 2 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? header_text_b :
+            /* False */
+            header_text_a
+            );
 
         // Get the current phrase grid value
         int effect1 = phraselist[open_phrase]->arr[y + off_y][2];
@@ -1398,7 +1455,16 @@ void DrawPhraseUI(int off_y)
         }
 
         // FX1 Param -
-        thiscolor = cursor_y == y && cursor_x == 3 ? primary_text_b : primary_text_a;
+        thiscolor = (
+            /* Condition: */
+            (3 == cursor_x && y == cursor_y) ||
+            (multi_select && 3 >= SDL_min(multi_select_start_x, cursor_x) && 3 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current phrase grid value
         int effect1_param = phraselist[open_phrase]->arr[y + off_y][3];
@@ -1429,7 +1495,16 @@ void DrawPhraseUI(int off_y)
         }
 
         // FX2 -
-        thiscolor = cursor_y == y && cursor_x == 4 ? header_text_b : header_text_a;
+        thiscolor = (
+            /* Condition: */
+            (4 == cursor_x && y == cursor_y) ||
+            (multi_select && 4 >= SDL_min(multi_select_start_x, cursor_x) && 4 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? header_text_b :
+            /* False */
+            header_text_a
+            );
 
         // Get the current phrase grid value
         int effect2 = phraselist[open_phrase]->arr[y + off_y][4];
@@ -1447,7 +1522,16 @@ void DrawPhraseUI(int off_y)
         }
 
         // FX2 Param -
-        thiscolor = cursor_y == y && cursor_x == 5 ? primary_text_b : primary_text_a;
+        thiscolor = (
+            /* Condition: */
+            (5 == cursor_x && y == cursor_y) ||
+            (multi_select && 5 >= SDL_min(multi_select_start_x, cursor_x) && 5 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current phrase grid value
         int effect2_param = phraselist[open_phrase]->arr[y + off_y][5];
@@ -1478,7 +1562,16 @@ void DrawPhraseUI(int off_y)
         }
 
         // FX3 -
-        thiscolor = cursor_y == y && cursor_x == 6 ? header_text_b : header_text_a;
+        thiscolor = (
+            /* Condition: */
+            (6 == cursor_x && y == cursor_y) ||
+            (multi_select && 6 >= SDL_min(multi_select_start_x, cursor_x) && 6 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? header_text_b :
+            /* False */
+            header_text_a
+            );
 
         // Get the current phrase grid value
         int effect3 = phraselist[open_phrase]->arr[y + off_y][6];
@@ -1496,7 +1589,16 @@ void DrawPhraseUI(int off_y)
         }
 
         // FX3 Param -
-        thiscolor = cursor_y == y && cursor_x == 7 ? primary_text_b : primary_text_a;
+        thiscolor = (
+            /* Condition: */
+            (7 == cursor_x && y == cursor_y) ||
+            (multi_select && 7 >= SDL_min(multi_select_start_x, cursor_x) && 7 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current phrase grid value
         int effect3_param = phraselist[open_phrase]->arr[y + off_y][7];
@@ -1841,8 +1943,19 @@ void DrawTableUI(int off_y)
     //Draw the table grid
     for (int y = 0; y < h && y + off_y < rowcount; y++)
     {
-        // Note Offset -
-        auto thiscolor = cursor_y == y && cursor_x == 0 ? primary_text_b : primary_text_a;
+        color thiscolor;
+
+        // Note -
+        thiscolor = (
+            /* Condition: */
+            (0 == cursor_x && y == cursor_y) ||
+            (multi_select && 0 >= SDL_min(multi_select_start_x, cursor_x) && 0 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current table grid value
         int note = tablelist[open_table]->arr[y + off_y][0];
@@ -1860,7 +1973,16 @@ void DrawTableUI(int off_y)
         }
 
         // FX1 -
-        thiscolor = cursor_y == y && cursor_x == 1 ? header_text_b : header_text_a;
+        thiscolor = (
+            /* Condition: */
+            (1 == cursor_x && y == cursor_y) ||
+            (multi_select && 1 >= SDL_min(multi_select_start_x, cursor_x) && 1 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? header_text_b :
+            /* False */
+            header_text_a
+            );
 
         // Get the current table grid value
         int effect1 = tablelist[open_table]->arr[y + off_y][1];
@@ -1878,7 +2000,16 @@ void DrawTableUI(int off_y)
         }
 
         // FX1 Param -
-        thiscolor = cursor_y == y && cursor_x == 2 ? primary_text_b : primary_text_a;
+        thiscolor = (
+            /* Condition: */
+            (2 == cursor_x && y == cursor_y) ||
+            (multi_select && 2 >= SDL_min(multi_select_start_x, cursor_x) && 2 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current table grid value
         int effect1_param = tablelist[open_table]->arr[y + off_y][2];
@@ -1909,7 +2040,16 @@ void DrawTableUI(int off_y)
         }
 
         // FX2 -
-        thiscolor = cursor_y == y && cursor_x == 3 ? header_text_b : header_text_a;
+        thiscolor = (
+            /* Condition: */
+            (3 == cursor_x && y == cursor_y) ||
+            (multi_select && 3 >= SDL_min(multi_select_start_x, cursor_x) && 3 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? header_text_b :
+            /* False */
+            header_text_a
+            );
 
         // Get the current table grid value
         int effect2 = tablelist[open_table]->arr[y + off_y][3];
@@ -1927,7 +2067,16 @@ void DrawTableUI(int off_y)
         }
 
         // FX2 Param -
-        thiscolor = cursor_y == y && cursor_x == 4 ? primary_text_b : primary_text_a;
+        thiscolor = (
+            /* Condition: */
+            (4 == cursor_x && y == cursor_y) ||
+            (multi_select && 4 >= SDL_min(multi_select_start_x, cursor_x) && 4 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current table grid value
         int effect2_param = tablelist[open_table]->arr[y + off_y][4];
@@ -1958,7 +2107,16 @@ void DrawTableUI(int off_y)
         }
 
         // FX3 -
-        thiscolor = cursor_y == y && cursor_x == 5 ? header_text_b : header_text_a;
+        thiscolor = (
+            /* Condition: */
+            (5 == cursor_x && y == cursor_y) ||
+            (multi_select && 5 >= SDL_min(multi_select_start_x, cursor_x) && 5 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? header_text_b :
+            /* False */
+            header_text_a
+            );
 
         // Get the current table grid value
         int effect3 = tablelist[open_table]->arr[y + off_y][5];
@@ -1976,7 +2134,16 @@ void DrawTableUI(int off_y)
         }
 
         // FX3 Param -
-        thiscolor = cursor_y == y && cursor_x == 6 ? primary_text_b : primary_text_a;
+        thiscolor = (
+            /* Condition: */
+            (6 == cursor_x && y == cursor_y) ||
+            (multi_select && 6 >= SDL_min(multi_select_start_x, cursor_x) && 6 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current table grid value
         int effect3_param = tablelist[open_table]->arr[y + off_y][6];
@@ -2652,14 +2819,14 @@ void EditorControl()
             }
 
             // Handle mute button
-            if (inp->is_select_pressed() && inp->doubleclick)
+            if (inp->is_select_pressed() && inp->doubleclick && !multi_select)
             {
                 // Mute/unmute currently hovering channel
 				channellist[cursor_x + offset_x].muted = !channellist[cursor_x + offset_x].muted;
             }
 
             // Modify value
-            if (inp->is_a_pressed())
+            if (!inp->is_select_down() && inp->is_a_pressed() && !multi_select)
             {
                 // If the songgrid value is unfilled, insert 0
                 if (songgrid[cursor_y + offset_y][cursor_x + offset_x] == -1)
@@ -2697,8 +2864,38 @@ void EditorControl()
 
             // Do actions given the context --
 
+			// Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
+            if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_song)
+            {
+                if (inp->is_a_pressed())
+                {
+                    // Get the dimensions of the clipboard
+					int cw = multi_select_clipboard[0].size();
+					int ch = multi_select_clipboard.size();
+                    // Insert a blank space vertically for the pasted values
+                    for (int y = rowcount - 1; y >= cursor_y + offset_y; y--)
+                    {
+						for (int x = 0; x < cw; x++)
+						{
+                            if (y < (cursor_y + offset_y) + ch)
+								songgrid[y][x + cursor_x + offset_x] = -1;
+							else if (y - ch >= 0)
+								songgrid[y][x + cursor_x + offset_x] = songgrid[y - ch][x + cursor_x + offset_x];
+						}
+                    }
+					// Paste the clipboard values into the songgrid
+                    for (int y = 0; y < ch; y++)
+                    {
+                        for (int x = 0; x < cw; x++)
+                        {
+							if (y + cursor_y + offset_y < rowcount && x + cursor_x + offset_x < channelcount)
+							    songgrid[y + cursor_y + offset_y][x + cursor_x + offset_x] = multi_select_clipboard[y][x];
+                        }
+                    }
+                }
+            }
             // Editing
-            if (inp->is_a_down())
+            else if (inp->is_a_down() && !multi_select)
             {
                 // Movement keys
                 if (goup || godown || goright || goleft)
@@ -2734,8 +2931,109 @@ void EditorControl()
                 if (inp->is_b_pressed())
                     songgrid[cursor_y + offset_y][cursor_x + offset_x] = -1;
             }
+			// Enter multi select mode
+            else if (inp->is_select_down() && inp->is_b_pressed() && !multi_select)
+            {
+                multi_select = true;
+				multi_select_start_x = cursor_x + offset_x;
+				multi_select_start_y = cursor_y + offset_y;
+            }
+            // Expand multi select automatically
+            else if (inp->is_select_down() && inp->is_b_pressed() && multi_select)
+            {
+                // Mode 1:
+                // Fill the selected rows if they are not already
+                if (cursor_x != song_grid_w - 1)
+                {
+                    multi_select_start_x = offset_x;
+                    cursor_x = song_grid_w - 1;
+                }
+                // Mode 2:
+				// If the cursor has already reached the edge of the screen, make the top of the select box the top of the screen
+				// and the bottom of the selection box the bottom of the screen
+                else if (cursor_y != song_grid_h - 1)
+                {
+					multi_select_start_y = offset_y;
+					cursor_y = song_grid_h - 1;
+                }
+            }
+			// Cut and exit multi select mode
+            else if (inp->is_select_down() && inp->is_a_pressed() && multi_select)
+            {
+                multi_select = false;
+                multi_select_clipboard_type = m_song;
+                // Clear the clipboard
+                multi_select_clipboard.clear();
+                // Loop through each cell in the selection box and copy it to the clipboard
+                int sx = SDL_min(cursor_x + offset_x, multi_select_start_x);
+                int ex = SDL_max(cursor_x + offset_x, multi_select_start_x);
+                int sy = SDL_min(cursor_y + offset_y, multi_select_start_y);
+                int ey = SDL_max(cursor_y + offset_y, multi_select_start_y);
+                for (int y = sy; y <= ey; y++)
+                {
+                    // Add a new row
+                    multi_select_clipboard.push_back(std::vector<int>());
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Add the new entry
+                        multi_select_clipboard[y - sy].push_back(songgrid[y + offset_y][x + offset_x]);
+                    }
+                }
+				// Loop through each cell in the selection box and delete it 
+                for (int y = sy; y <= ey; y++)
+                {
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Delete the entry
+                        songgrid[y + offset_y][x + offset_x] = -1;
+                    }
+                }
+				// Pull all values below up the amount that the selection box was tall (ey - sy + 1)
+                for (int y = sy; y < rowcount; y++)
+                {
+                    for (int x = sx; x <= ex; x++)
+                    {
+						// Pull up the value below
+                        if (y + (ey - sy + 1) < rowcount)
+                        {
+                            songgrid[y][x] = songgrid[y + (ey - sy + 1)][x];
+                            songgrid[y + (ey - sy + 1)][x] = -1;
+                        }
+						else
+							songgrid[y][x] = -1;
+                    }
+                }
+            }
+			// Copy and exit multi select mode
+            else if (inp->is_b_pressed() && multi_select)
+            {
+                multi_select = false;
+                multi_select_clipboard_type = m_song;
+                // Clear the clipboard
+                multi_select_clipboard.clear();
+				// Loop through each cell in the selection box and copy it to the clipboard
+                int sx = SDL_min(cursor_x + offset_x, multi_select_start_x);
+                int ex = SDL_max(cursor_x + offset_x, multi_select_start_x);
+                int sy = SDL_min(cursor_y + offset_y, multi_select_start_y);
+                int ey = SDL_max(cursor_y + offset_y, multi_select_start_y);
+                for (int y = sy; y <= ey; y++)
+                {
+                    // Add a new row
+                    multi_select_clipboard.push_back(std::vector<int>());
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Add the new entry
+                        multi_select_clipboard[y - sy].push_back(songgrid[y + offset_y][x + offset_x]);
+                    }
+                }
+            }
+            // Exit multi select mode
+            else if (inp->is_a_pressed() && multi_select)
+            {
+                multi_select = false;
+            }
             // Goto page
-            else if (inp->is_select_down())
+            else if (inp->is_select_down() && !multi_select)
             {
                 // Go to the next page over
                 if (goright)
@@ -2847,7 +3145,7 @@ void EditorControl()
             }
 
             // Modify value
-            if (inp->is_a_pressed())
+            if (!inp->is_select_down() && inp->is_a_pressed() && !multi_select)
             {
                 // Edit actual phrase
                 if (cursor_x == 0)
@@ -2889,8 +3187,55 @@ void EditorControl()
 
             // Do actions given the context --
 
+            // Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
+            if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_chain)
+            {
+                if (inp->is_a_pressed())
+                {
+                    // Because X is not universal in chains, snap to the copied X value for the paste
+                    cursor_x = multi_select_start_x;
+                    // Get the dimensions of the clipboard
+                    int cw = multi_select_clipboard[0].size();
+                    int ch = multi_select_clipboard.size();
+                    // Insert a blank space vertically for the pasted values
+                    for (int y = chain::length - 1; y >= cursor_y + chain_offset_y; y--)
+                    {
+                        for (int x = 0; x < cw; x++)
+                        {
+                            if (y < (cursor_y + chain_offset_y) + ch)
+                            {
+                                if (x + cursor_x == 0)
+                                    chainlist[open_chain]->arr[y] = -1;
+                                else
+                                    chainlist[open_chain]->arr_transpose[y] = -1;
+                            }
+                            else if (y - ch >= 0)
+                            {
+                                if (x + cursor_x == 0)
+                                    chainlist[open_chain]->arr[y] = chainlist[open_chain]->arr[y - ch];
+                                else
+                                    chainlist[open_chain]->arr_transpose[y] = chainlist[open_chain]->arr_transpose[y - ch];
+                            }
+                        }
+                    }
+                    // Paste the clipboard values into the songgrid
+                    for (int y = 0; y < ch; y++)
+                    {
+                        for (int x = 0; x < cw; x++)
+                        {
+                            if (y + cursor_y + chain_offset_y < chain::length && x + cursor_x < 2)
+                            {
+                                if (x + cursor_x == 0)
+                                    chainlist[open_chain]->arr[y + cursor_y + chain_offset_y] = multi_select_clipboard[y][x];
+                                else
+                                    chainlist[open_chain]->arr_transpose[y + cursor_y + chain_offset_y] = multi_select_clipboard[y][x];
+                            }
+                        }
+                    }
+                }
+            }
             // Editing
-            if (inp->is_a_down())
+            else if (inp->is_a_down() && !multi_select)
             {
                 // Edit actual chain
                 if (cursor_x == 0)
@@ -2960,8 +3305,130 @@ void EditorControl()
                     }
                 }
             }
+            // Enter multi select mode
+            else if (inp->is_select_down() && inp->is_b_pressed() && !multi_select)
+            {
+                multi_select = true;
+                multi_select_start_x = cursor_x;
+                multi_select_start_y = cursor_y + chain_offset_y;
+            }
+            // Expand multi select automatically
+            else if (inp->is_select_down() && inp->is_b_pressed() && multi_select)
+            {
+                // Mode 1:
+                // Fill the selected rows if they are not already
+                if (cursor_x != 1)
+                {
+                    multi_select_start_x = 0;
+                    cursor_x = 1;
+                }
+                // Mode 2:
+                // If the cursor has already reached the edge of the screen, make the top of the select box the top of the screen
+                // and the bottom of the selection box the bottom of the screen
+                else if (cursor_y != chain_grid_h - 1)
+                {
+                    multi_select_start_y = chain_offset_y;
+                    cursor_y = chain_grid_h - 1;
+                }
+            }
+            // Cut and exit multi select mode
+            else if (inp->is_select_down() && inp->is_a_pressed() && multi_select)
+            {
+                multi_select = false;
+                multi_select_clipboard_type = m_chain;
+                // Clear the clipboard
+                multi_select_clipboard.clear();
+                // Loop through each cell in the selection box and copy it to the clipboard
+                int sx = SDL_min(cursor_x, multi_select_start_x);
+                int ex = SDL_max(cursor_x, multi_select_start_x);
+                int sy = SDL_min(cursor_y + chain_offset_y, multi_select_start_y);
+                int ey = SDL_max(cursor_y + chain_offset_y, multi_select_start_y);
+                for (int y = sy; y <= ey; y++)
+                {
+                    // Add a new row
+                    multi_select_clipboard.push_back(std::vector<int>());
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Add the new entry
+                        if (x == 0)
+                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr[y + chain_offset_y]);
+                        else
+                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr_transpose[y + chain_offset_y]);
+                    }
+                }
+                // Loop through each cell in the selection box and delete it
+                for (int y = sy; y <= ey; y++)
+                {
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Delete the entry
+                        if (x == 0)
+                            chainlist[open_chain]->arr[y + chain_offset_y] = -1;
+                        else
+                            chainlist[open_chain]->arr[y + chain_offset_y] = 0;
+                    }
+                }
+                // Pull all values below up the amount that the selection box was tall (ey - sy + 1)
+                for (int y = sy; y < chain::length; y++)
+                {
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Pull up the value below
+                        if (y + (ey - sy + 1) < chain::length)
+                        {
+                            if (x == 0)
+                                chainlist[open_chain]->arr[y] = chainlist[open_chain]->arr[y + (ey - sy + 1)];
+                            else
+                                chainlist[open_chain]->arr_transpose[y] = chainlist[open_chain]->arr_transpose[y + (ey - sy + 1)];
+
+                            if (x == 0)
+                                chainlist[open_chain]->arr[y + (ey - sy + 1)] = -1;
+                            else
+                                chainlist[open_chain]->arr_transpose[y + (ey - sy + 1)] = 0;
+                        }
+                        else
+                        {
+                            if (x == 0)
+                                chainlist[open_chain]->arr[y] = -1;
+                            else
+                                chainlist[open_chain]->arr_transpose[y] = 0;
+                        }
+                    }
+                }
+            }
+            // Copy and exit multi select mode
+            else if (inp->is_b_pressed() && multi_select)
+            {
+                multi_select = false;
+                multi_select_clipboard_type = m_chain;
+                // Clear the clipboard
+                multi_select_clipboard.clear();
+                // Loop through each cell in the selection box and copy it to the clipboard
+                int sx = SDL_min(cursor_x, multi_select_start_x);
+                int ex = SDL_max(cursor_x, multi_select_start_x);
+                int sy = SDL_min(cursor_y + chain_offset_y, multi_select_start_y);
+                int ey = SDL_max(cursor_y + chain_offset_y, multi_select_start_y);
+                for (int y = sy; y <= ey; y++)
+                {
+                    // Add a new row
+                    multi_select_clipboard.push_back(std::vector<int>());
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Add the new entry
+                        if (x == 0)
+                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr[y + chain_offset_y]);
+                        else
+                            multi_select_clipboard[y - sy].push_back(chainlist[open_chain]->arr_transpose[y + chain_offset_y]);
+                    }
+                }
+            }
+            // Exit multi select mode
+            else if (inp->is_a_pressed() && multi_select)
+            {
+                multi_select = false;
+            }
             // Goto page
-            else if (inp->is_select_down())
+            else if (inp->is_select_down() && !multi_select)
             {
                 // Go to the left page over
                 if (goleft)
@@ -3005,27 +3472,36 @@ void EditorControl()
                 cursor_y += godown - goup;
             }
 
-            // wrap the cursor and clamp offsets
-            if (cursor_x > chain_grid_w - 1)
-                cursor_x = 0;
-            if (cursor_x < 0)
-                cursor_x = chain_grid_w - 1;
-            if (cursor_y + chain_offset_y > chain::length - 1)
+            // Only wrap if not selecting
+            if (!multi_select)
             {
-                cursor_y = 0;
-                chain_offset_y = 0;
-            }
-            if (cursor_y + chain_offset_y < 0)
-            {
-                cursor_y = chain_grid_h - 1;
-                chain_offset_y = chain::length - chain_grid_h;
-            }
+                // wrap the cursor and clamp offsets
+                if (cursor_x > chain_grid_w - 1)
+                    cursor_x = 0;
+                if (cursor_x < 0)
+                    cursor_x = chain_grid_w - 1;
+                if (cursor_y + chain_offset_y > chain::length - 1)
+                {
+                    cursor_y = 0;
+                    chain_offset_y = 0;
+                }
+                if (cursor_y + chain_offset_y < 0)
+                {
+                    cursor_y = chain_grid_h - 1;
+                    chain_offset_y = chain::length - chain_grid_h;
+                }
 
-            // Move the page
-            if (cursor_y > chain_grid_h - 1)
-                chain_offset_y += 1;
-            if (cursor_y < 0)
-                chain_offset_y -= 1;
+                // Move the page
+                if (cursor_y > chain_grid_h - 1)
+                    chain_offset_y += 1;
+                if (cursor_y < 0)
+                    chain_offset_y -= 1;
+            }
+            else
+            {
+                // Clamp the cursor and offset to the chain grid
+                cursor_x = SDL_clamp(cursor_x, 0, chain_grid_w - 1);
+            }
 
             cursor_y = SDL_clamp(cursor_y, 0, chain_grid_h - 1);
             chain_offset_y = SDL_clamp(chain_offset_y, 0, chain::length - chain_grid_h);
@@ -3082,7 +3558,7 @@ void EditorControl()
             }
 
             // Modify value
-            if (inp->is_a_pressed())
+            if (!inp->is_select_down() && inp->is_a_pressed() && !multi_select)
             {
                 // Edit instr
                 if (cursor_x == 1)
@@ -3124,8 +3600,46 @@ void EditorControl()
 
             // Do actions given the context --
 
+            // Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
+            if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_phrase)
+            {
+                if (inp->is_a_pressed())
+                {
+					// Because X is not universal in phrases, snap to the copied X value for the paste
+                    // (Unless it's copying effects in a proper place)
+                    if (!(((cursor_x == 2 || cursor_x == 4 || cursor_x == 6) &&
+                        (multi_select_start_x == 2 || multi_select_start_x == 4 || multi_select_start_x == 6))
+                        ||
+                       ((cursor_x == 3 || cursor_x == 5 || cursor_x == 7) &&
+                        (multi_select_start_x == 3 || multi_select_start_x == 5 || multi_select_start_x == 7))))
+                        cursor_x = multi_select_start_x;
+                    // Get the dimensions of the clipboard
+                    int cw = multi_select_clipboard[0].size();
+                    int ch = multi_select_clipboard.size();
+                    // Insert a blank space vertically for the pasted values
+                    for (int y = phrase::len_y - 1; y >= cursor_y + phrase_offset_y; y--)
+                    {
+                        for (int x = 0; x < cw; x++)
+                        {
+                            if (y < (cursor_y + phrase_offset_y) + ch)
+                                phraselist[open_phrase]->arr[y][x + cursor_x] = -1;
+                            else if (y - ch >= 0)
+                                phraselist[open_phrase]->arr[y][x + cursor_x] = phraselist[open_phrase]->arr[y - ch][x + cursor_x];
+                        }
+                    }
+                    // Paste the clipboard values into the songgrid
+                    for (int y = 0; y < ch; y++)
+                    {
+                        for (int x = 0; x < cw; x++)
+                        {
+                            if (y + cursor_y + phrase_offset_y < phrase::len_y && x + cursor_x < phrase::len_x)
+                                phraselist[open_phrase]->arr[y + cursor_y + phrase_offset_y][x + cursor_x] = multi_select_clipboard[y][x];
+                        }
+                    }
+                }
+            }
             // Editing
-            if (inp->is_a_down())
+            else if (inp->is_a_down() && !multi_select)
             {
                 // Edit note
                 if (cursor_x == 0)
@@ -3318,8 +3832,109 @@ void EditorControl()
                         phraselist[open_phrase]->arr[cursor_y + phrase_offset_y][cursor_x] = -1;
                 }
             }
+            // Enter multi select mode
+            else if (inp->is_select_down() && inp->is_b_pressed() && !multi_select)
+            {
+                multi_select = true;
+                multi_select_start_x = cursor_x;
+                multi_select_start_y = cursor_y + phrase_offset_y;
+            }
+            // Expand multi select automatically
+            else if (inp->is_select_down() && inp->is_b_pressed() && multi_select)
+            {
+                // Mode 1:
+                // Fill the selected rows if they are not already
+                if (cursor_x != phrase_grid_w - 1)
+                {
+                    multi_select_start_x = 0;
+                    cursor_x = phrase_grid_w - 1;
+                }
+                // Mode 2:
+                // If the cursor has already reached the edge of the screen, make the top of the select box the top of the screen
+                // and the bottom of the selection box the bottom of the screen
+                else if (cursor_y != phrase_grid_h - 1)
+                {
+                    multi_select_start_y = phrase_offset_y;
+                    cursor_y = phrase_grid_h - 1;
+                }
+            }
+            // Cut and exit multi select mode
+            else if (inp->is_select_down() && inp->is_a_pressed() && multi_select)
+            {
+                multi_select = false;
+                multi_select_clipboard_type = m_phrase;
+                // Clear the clipboard
+                multi_select_clipboard.clear();
+                // Loop through each cell in the selection box and copy it to the clipboard
+                int sx = SDL_min(cursor_x, multi_select_start_x);
+                int ex = SDL_max(cursor_x, multi_select_start_x);
+                int sy = SDL_min(cursor_y + phrase_offset_y, multi_select_start_y);
+                int ey = SDL_max(cursor_y + phrase_offset_y, multi_select_start_y);
+                for (int y = sy; y <= ey; y++)
+                {
+                    // Add a new row
+                    multi_select_clipboard.push_back(std::vector<int>());
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Add the new entry
+                        multi_select_clipboard[y - sy].push_back(phraselist[open_phrase]->arr[y + phrase_offset_y][x]);
+                    }
+                }
+                // Loop through each cell in the selection box and delete it 
+                for (int y = sy; y <= ey; y++)
+                {
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Delete the entry
+                        phraselist[open_phrase]->arr[y + phrase_offset_y][x] = x == 0 ? -9999 : -1;
+                    }
+                }
+                // Pull all values below up the amount that the selection box was tall (ey - sy + 1)
+                for (int y = sy; y < phrase::len_y; y++)
+                {
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Pull up the value below
+                        if (y + (ey - sy + 1) < phrase::len_y)
+                        {
+                            phraselist[open_phrase]->arr[y][x] = phraselist[open_phrase]->arr[y + (ey - sy + 1)][x];
+                            phraselist[open_phrase]->arr[y + (ey - sy + 1)][x] = x == 0 ? -9999 : -1;
+                        }
+                        else
+                            phraselist[open_phrase]->arr[y][x] = x == 0 ? -9999 : -1;
+                    }
+                }
+            }
+            // Copy and exit multi select mode
+            else if (inp->is_b_pressed() && multi_select)
+            {
+                multi_select = false;
+                multi_select_clipboard_type = m_phrase;
+                // Clear the clipboard
+                multi_select_clipboard.clear();
+                // Loop through each cell in the selection box and copy it to the clipboard
+                int sx = SDL_min(cursor_x, multi_select_start_x);
+                int ex = SDL_max(cursor_x, multi_select_start_x);
+                int sy = SDL_min(cursor_y + phrase_offset_y, multi_select_start_y);
+                int ey = SDL_max(cursor_y + phrase_offset_y, multi_select_start_y);
+                for (int y = sy; y <= ey; y++)
+                {
+                    // Add a new row
+                    multi_select_clipboard.push_back(std::vector<int>());
+                    for (int x = sx; x <= ex; x++)
+                    {
+                        // Add the new entry
+                        multi_select_clipboard[y - sy].push_back(phraselist[open_phrase]->arr[y + phrase_offset_y][x]);
+                    }
+                }
+            }
+            // Exit multi select mode
+            else if (inp->is_a_pressed() && multi_select)
+            {
+                multi_select = false;
+            }
             // Goto page
-            else if (inp->is_select_down())
+            else if (inp->is_select_down() && !multi_select)
             {
                 // Go to the left page over
                 if (goleft)
@@ -3381,37 +3996,46 @@ void EditorControl()
                 StopSequenceThread();
             }
 
-            // Next and last phrase
-            auto next_phrase_index = (open_phrase_index + 1) % chain::length;
-            auto next_phrase = GetAt(&phraselist, chainlist[open_chain]->arr[next_phrase_index]);
-            auto last_phrase_index = (open_phrase_index - 1 < 0 ? chain::length - 1 : open_phrase_index - 1) % chain::length;
-            auto last_phrase = GetAt(&phraselist, chainlist[open_chain]->arr[last_phrase_index]);
-
-            // wrap the cursor and clamp offsets
-            if (cursor_x > phrase_grid_w - 1)
-                cursor_x = 0;
-            if (cursor_x < 0)
-                cursor_x = phrase_grid_w - 1;
-            if (cursor_y + phrase_offset_y > phrase::len_y - 1 && next_phrase != nullptr)
+            // Only wrap if not selecting
+            if (!multi_select)
             {
-                cursor_y = 0;
-                phrase_offset_y = 0;
-                open_phrase = chainlist[open_chain]->arr[next_phrase_index];
-                open_phrase_index = next_phrase_index;
-            }
-            if (cursor_y + phrase_offset_y < 0 && last_phrase != nullptr)
-            {
-                cursor_y = phrase_grid_h - 1;
-                phrase_offset_y = phrase::len_y - phrase_grid_h;
-                open_phrase = chainlist[open_chain]->arr[last_phrase_index];
-                open_phrase_index = last_phrase_index;
-            }
+                // Next and last phrase
+                auto next_phrase_index = (open_phrase_index + 1) % chain::length;
+                auto next_phrase = GetAt(&phraselist, chainlist[open_chain]->arr[next_phrase_index]);
+                auto last_phrase_index = (open_phrase_index - 1 < 0 ? chain::length - 1 : open_phrase_index - 1) % chain::length;
+                auto last_phrase = GetAt(&phraselist, chainlist[open_chain]->arr[last_phrase_index]);
 
-            // Move the page
-            if (cursor_y > phrase_grid_h - 1)
-                phrase_offset_y += 1;
-            if (cursor_y < 0)
-                phrase_offset_y -= 1;
+                // wrap the cursor and clamp offsets
+                if (cursor_x > phrase_grid_w - 1)
+                    cursor_x = 0;
+                if (cursor_x < 0)
+                    cursor_x = phrase_grid_w - 1;
+                if (cursor_y + phrase_offset_y > phrase::len_y - 1 && next_phrase != nullptr)
+                {
+                    cursor_y = 0;
+                    phrase_offset_y = 0;
+                    open_phrase = chainlist[open_chain]->arr[next_phrase_index];
+                    open_phrase_index = next_phrase_index;
+                }
+                if (cursor_y + phrase_offset_y < 0 && last_phrase != nullptr)
+                {
+                    cursor_y = phrase_grid_h - 1;
+                    phrase_offset_y = phrase::len_y - phrase_grid_h;
+                    open_phrase = chainlist[open_chain]->arr[last_phrase_index];
+                    open_phrase_index = last_phrase_index;
+                }
+
+                // Move the page
+                if (cursor_y > phrase_grid_h - 1)
+                    phrase_offset_y += 1;
+                if (cursor_y < 0)
+                    phrase_offset_y -= 1;
+            }
+            else
+            {
+				// Clamp the cursor and offset to the phrase grid
+                cursor_x = SDL_clamp(cursor_x, 0, phrase_grid_w - 1);
+            }
 
             cursor_y = SDL_clamp(cursor_y, 0, phrase_grid_h - 1);
             phrase_offset_y = SDL_clamp(phrase_offset_y, 0, phrase::len_y - phrase_grid_h);
@@ -4120,8 +4744,46 @@ void EditorControl()
     {
         // Do actions given the context --
 
+        // Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
+        if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_table)
+        {
+            if (inp->is_a_pressed())
+            {
+                // Because X is not universal in tables, snap to the copied X value for the paste
+                // (Unless it's copying effects in a proper place)
+                if (!(((cursor_x == 1 || cursor_x == 3 || cursor_x == 5) &&
+                    (multi_select_start_x == 1 || multi_select_start_x == 3 || multi_select_start_x == 5))
+                    ||
+                   ((cursor_x == 2 || cursor_x == 4 || cursor_x == 6) &&
+                    (multi_select_start_x == 2 || multi_select_start_x == 4 || multi_select_start_x == 6))))
+                    cursor_x = multi_select_start_x;
+                // Get the dimensions of the clipboard
+                int cw = multi_select_clipboard[0].size();
+                int ch = multi_select_clipboard.size();
+                // Insert a blank space vertically for the pasted values
+                for (int y = table::len_y - 1; y >= cursor_y + table_offset_y; y--)
+                {
+                    for (int x = 0; x < cw; x++)
+                    {
+                        if (y < (cursor_y + table_offset_y) + ch)
+                            tablelist[open_table]->arr[y][x + cursor_x] = -1;
+                        else if (y - ch >= 0)
+                            tablelist[open_table]->arr[y][x + cursor_x] = tablelist[open_table]->arr[y - ch][x + cursor_x];
+                    }
+                }
+                // Paste the clipboard values into the songgrid
+                for (int y = 0; y < ch; y++)
+                {
+                    for (int x = 0; x < cw; x++)
+                    {
+                        if (y + cursor_y + table_offset_y < table::len_y && x + cursor_x < table::len_x)
+                            tablelist[open_table]->arr[y + cursor_y + table_offset_y][x + cursor_x] = multi_select_clipboard[y][x];
+                    }
+                }
+            }
+        }
         // Editing
-        if (inp->is_a_down())
+        else if (inp->is_a_down() && !multi_select)
         {
             // Edit transposition pitch
             if (cursor_x == 0)
@@ -4234,8 +4896,109 @@ void EditorControl()
                     tablelist[open_table]->arr[cursor_y + table_offset_y][cursor_x] = -1;
             }
         }
+        // Enter multi select mode
+        else if (inp->is_select_down() && inp->is_b_pressed() && !multi_select)
+        {
+            multi_select = true;
+            multi_select_start_x = cursor_x;
+            multi_select_start_y = cursor_y + table_offset_y;
+        }
+        // Expand multi select automatically
+        else if (inp->is_select_down() && inp->is_b_pressed() && multi_select)
+        {
+            // Mode 1:
+            // Fill the selected rows if they are not already
+            if (cursor_x != table_grid_w - 1)
+            {
+                multi_select_start_x = 0;
+                cursor_x = table_grid_w - 1;
+            }
+            // Mode 2:
+            // If the cursor has already reached the edge of the screen, make the top of the select box the top of the screen
+            // and the bottom of the selection box the bottom of the screen
+            else if (cursor_y != table_grid_h - 1)
+            {
+                multi_select_start_y = table_offset_y;
+                cursor_y = table_grid_h - 1;
+            }
+        }
+        // Cut and exit multi select mode
+        else if (inp->is_select_down() && inp->is_a_pressed() && multi_select)
+        {
+            multi_select = false;
+            multi_select_clipboard_type = m_table;
+            // Clear the clipboard
+            multi_select_clipboard.clear();
+            // Loop through each cell in the selection box and copy it to the clipboard
+            int sx = SDL_min(cursor_x, multi_select_start_x);
+            int ex = SDL_max(cursor_x, multi_select_start_x);
+            int sy = SDL_min(cursor_y + table_offset_y, multi_select_start_y);
+            int ey = SDL_max(cursor_y + table_offset_y, multi_select_start_y);
+            for (int y = sy; y <= ey; y++)
+            {
+                // Add a new row
+                multi_select_clipboard.push_back(std::vector<int>());
+                for (int x = sx; x <= ex; x++)
+                {
+                    // Add the new entry
+                    multi_select_clipboard[y - sy].push_back(tablelist[open_table]->arr[y + table_offset_y][x]);
+                }
+            }
+            // Loop through each cell in the selection box and delete it 
+            for (int y = sy; y <= ey; y++)
+            {
+                for (int x = sx; x <= ex; x++)
+                {
+                    // Delete the entry
+                    tablelist[open_table]->arr[y + table_offset_y][x] = x == 0 ? 0 : -1;
+                }
+            }
+            // Pull all values below up the amount that the selection box was tall (ey - sy + 1)
+            for (int y = sy; y < table::len_y; y++)
+            {
+                for (int x = sx; x <= ex; x++)
+                {
+                    // Pull up the value below
+                    if (y + (ey - sy + 1) < table::len_y)
+                    {
+                        tablelist[open_table]->arr[y][x] = tablelist[open_table]->arr[y + (ey - sy + 1)][x];
+                        tablelist[open_table]->arr[y + (ey - sy + 1)][x] = x == 0 ? 0 : -1;
+                    }
+                    else
+                        tablelist[open_table]->arr[y][x] = x == 0 ? 0 : -1;
+                }
+            }
+        }
+        // Copy and exit multi select mode
+        else if (inp->is_b_pressed() && multi_select)
+        {
+            multi_select = false;
+            multi_select_clipboard_type = m_table;
+            // Clear the clipboard
+            multi_select_clipboard.clear();
+            // Loop through each cell in the selection box and copy it to the clipboard
+            int sx = SDL_min(cursor_x, multi_select_start_x);
+            int ex = SDL_max(cursor_x, multi_select_start_x);
+            int sy = SDL_min(cursor_y + table_offset_y, multi_select_start_y);
+            int ey = SDL_max(cursor_y + table_offset_y, multi_select_start_y);
+            for (int y = sy; y <= ey; y++)
+            {
+                // Add a new row
+                multi_select_clipboard.push_back(std::vector<int>());
+                for (int x = sx; x <= ex; x++)
+                {
+                    // Add the new entry
+                    multi_select_clipboard[y - sy].push_back(tablelist[open_table]->arr[y + table_offset_y][x]);
+                }
+            }
+        }
+        // Exit multi select mode
+        else if (inp->is_a_pressed() && multi_select)
+        {
+            multi_select = false;
+        }
         // Goto page
-        else if (inp->is_select_down())
+        else if (inp->is_select_down() && !multi_select)
         {
             // Go to the above page
             if (goup)
@@ -4263,27 +5026,36 @@ void EditorControl()
             cursor_y += godown - goup;
         }
 
-        // wrap the cursor and clamp offsets
-        if (cursor_x > table_grid_w - 1)
-            cursor_x = 0;
-        if (cursor_x < 0)
-            cursor_x = table_grid_w - 1;
-        if (cursor_y + table_offset_y > table::len_y - 1)
+        // Only wrap if not selecting
+        if (!multi_select)
         {
-            cursor_y = 0;
-            table_offset_y = 0;
-        }
-        if (cursor_y + table_offset_y < 0)
-        {
-            cursor_y = table_grid_h - 1;
-            table_offset_y = table::len_y - table_grid_h;
-        }
+            // wrap the cursor and clamp offsets
+            if (cursor_x > table_grid_w - 1)
+                cursor_x = 0;
+            if (cursor_x < 0)
+                cursor_x = table_grid_w - 1;
+            if (cursor_y + table_offset_y > table::len_y - 1)
+            {
+                cursor_y = 0;
+                table_offset_y = 0;
+            }
+            if (cursor_y + table_offset_y < 0)
+            {
+                cursor_y = table_grid_h - 1;
+                table_offset_y = table::len_y - table_grid_h;
+            }
 
-        // Move the page
-        if (cursor_y > table_grid_h - 1)
-            table_offset_y += 1;
-        if (cursor_y < 0)
-            table_offset_y -= 1;
+            // Move the page
+            if (cursor_y > table_grid_h - 1)
+                table_offset_y += 1;
+            if (cursor_y < 0)
+                table_offset_y -= 1;
+        }
+        else
+        {
+            // Clamp the cursor and offset to the table grid
+            cursor_x = SDL_clamp(cursor_x, 0, table_grid_w - 1);
+        }
 
         cursor_y = SDL_clamp(cursor_y, 0, table_grid_h - 1);
         table_offset_y = SDL_clamp(table_offset_y, 0, table::len_y - table_grid_h);

@@ -2794,6 +2794,8 @@ void EditorControl()
         {
             // Deep copy the phrase and replace it here in the chain
             songgrid[cursor_y + offset_y][cursor_x + offset_x] = DeepCopyChain(songgrid[cursor_y + offset_y][cursor_x + offset_x]);
+            // Exit multi-select mode
+			multi_select = false;
         }
         else
         {
@@ -3119,6 +3121,8 @@ void EditorControl()
         {
             // Deep copy the phrase and replace it here in the chain
             chainlist[open_chain]->arr[cursor_y + chain_offset_y] = DeepCopyPhrase(chainlist[open_chain]->arr[cursor_y + chain_offset_y]);
+            // Exit multi-select mode
+            multi_select = false;
         }
         else
         {
@@ -3535,6 +3539,8 @@ void EditorControl()
             auto index = GetNextEmpty(&instrumentlist);
             InsertAt(&instrumentlist, index, i);
             phraselist[open_phrase]->arr[cursor_y + chain_offset_y][cursor_x] = index;
+            // Exit multi-select mode
+            multi_select = false;
         }
         else
         {

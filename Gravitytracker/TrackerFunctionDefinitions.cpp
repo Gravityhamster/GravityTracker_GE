@@ -3138,6 +3138,7 @@ void EditorControl()
                 channellist[playing_channel].playing_phrase = chainlist[open_chain]->arr[cursor_y + chain_offset_y];
                 channellist[playing_channel].step_ptr = 0;
                 channellist[playing_channel].tick_ptr = 0;
+                channellist[playing_channel].playing_table = -1;
                 channellist[playing_channel].delay_ticks = 0;
                 channellist[playing_channel].delay_tick_offsetter = 0;
                 channellist[playing_channel].catchup_ticks = 0;
@@ -3556,6 +3557,7 @@ void EditorControl()
                 channellist[playing_channel].playing_phrase = open_phrase;
                 channellist[playing_channel].step_ptr = 0;
                 channellist[playing_channel].tick_ptr = 0;
+                channellist[playing_channel].playing_table = -1;
                 channellist[playing_channel].delay_ticks = 0;
                 channellist[playing_channel].delay_tick_offsetter = 0;
                 channellist[playing_channel].catchup_ticks = 0;

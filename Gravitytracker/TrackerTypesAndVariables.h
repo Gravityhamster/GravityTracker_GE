@@ -627,6 +627,7 @@ public:
         }
 
         chain_ptr = start_point;
+        playing_table = -1;
         phrase_ptr = 0;
         step_ptr = 0;
         tick_ptr = 0;

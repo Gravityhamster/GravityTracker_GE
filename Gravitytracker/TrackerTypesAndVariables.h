@@ -309,7 +309,7 @@ public:
         std::string s = "";
 
         s += "path=\"" + path + "\"_";
-        
+
         return s;
     }
 };
@@ -549,17 +549,17 @@ public:
 
         // Handle transposition
         if (playing_table != -1)
-		{
-			auto t = GetAt(&tablelist, playing_table);
-			if (t != nullptr)
-			{
-				// Apply transposition
+        {
+            auto t = GetAt(&tablelist, playing_table);
+            if (t != nullptr)
+            {
+                // Apply transposition
                 int table_trsp = t->arr[tick_ptr][0];
-                UpdateStepPitch(channelnumber, 
+                UpdateStepPitch(channelnumber,
                     play_context == pt_preview ? open_phrase : playing_phrase.load(),
                     play_context == pt_preview ? cursor_y + offset_y : step_ptr.load() - 1,
                     table_trsp, freq);
-            
+
                 // When we play an instrument for the first time, it has already done the first tick of the table
                 if (skip_next_fx)
                     skip_next_fx = false;
@@ -669,7 +669,7 @@ public:
         return cant_play;
     }
 
-	// Step but skip the step-level effects (used for HOP)
+    // Step but skip the step-level effects (used for HOP)
     bool skip_step()
     {
         bool skipped_over_phrase = false;
@@ -683,7 +683,7 @@ public:
             inc_phrase();
             skipped_over_phrase = true;
         }
-		return skipped_over_phrase;
+        return skipped_over_phrase;
     }
 
 private:
@@ -721,7 +721,7 @@ private:
         {
             // Set playing phrase to current on advance
             playing_phrase = open_phrase;
-			phrase_ptr = open_phrase_index;
+            phrase_ptr = open_phrase_index;
         }
     }
 
@@ -1000,7 +1000,7 @@ public:
     std::string getInput()
     {
         auto s = input_string;
-        
+
         // Trim left
         while (s.size() > 0 && s[0] == ' ')
         {
@@ -1009,9 +1009,9 @@ public:
         }
 
         // Trim right
-        while (s.size() > 0 && s[s.size()-1] == ' ')
+        while (s.size() > 0 && s[s.size() - 1] == ' ')
         {
-            if (s[s.size()-1] == ' ')
+            if (s[s.size() - 1] == ' ')
                 s.erase(s.begin() + s.size() - 1);
         }
 
@@ -1020,7 +1020,7 @@ public:
 
     void drawKeyboard()
     {
-		// Skip on first pass to avoid input being taken mistakenly. If A is used to open the keyboard, then it will immediately register as a keypress on the keyboard. This is a workaround for that issue.
+        // Skip on first pass to avoid input being taken mistakenly. If A is used to open the keyboard, then it will immediately register as a keypress on the keyboard. This is a workaround for that issue.
         if (first)
         {
             first = false;
@@ -1042,7 +1042,7 @@ public:
         draw_string += "aaaaaaaaaaaa\n";
         draw_string += keyboard_string;
         draw_string += "aaaaaaaaaaaa\n";
-        
+
         // 12x8
         int sw = geptr->GetCanvasW() / 2;
         int sh = geptr->GetCanvasH() / 2;
@@ -1082,10 +1082,10 @@ public:
         }
 
         // Accept input
-		if (inp->is_start_pressed())
-		{
-			complete();
-		}
+        if (inp->is_start_pressed())
+        {
+            complete();
+        }
 
         // Draw highlights
 

@@ -213,13 +213,13 @@ void ChangeBPM(int new_bpm)
 {
     std::scoped_lock lock(audiosampler->batch_mutex, audiosynth->batch_mutex);
 
-	// Clamp bpm to 1-999
-	if (new_bpm < 1)
-		new_bpm = 1;
-	if (new_bpm > 999)
-		new_bpm = 999;
-	// Set bpm
-	bpm = new_bpm;
+    // Clamp bpm to 1-999
+    if (new_bpm < 1)
+        new_bpm = 1;
+    if (new_bpm > 999)
+        new_bpm = 999;
+    // Set bpm
+    bpm = new_bpm;
     // Get the length of the tick
     ticklength = BpmToTicklength(bpm);
 }
@@ -255,7 +255,7 @@ void DoFX(int channel_index, ChannelType inst_type, int f, int f_p, FX_Exec_Type
             }
             break;
         case 'T': // T : Time
-			ChangeBPM(f_p);
+            ChangeBPM(f_p);
             break;
         case 'H': // H : Hop
             // Set hop
@@ -284,7 +284,7 @@ void DoFX(int channel_index, ChannelType inst_type, int f, int f_p, FX_Exec_Type
         }
     }
 
-	// Execute the effect after the instrument settings are applied
+    // Execute the effect after the instrument settings are applied
     if (t == after)
     {
         std::string outstr;
@@ -379,10 +379,10 @@ void GetFX(int channel_index, ChannelType inst_type, int f, int fx1, int fx1_p, 
     GravityEngine_Voice* v;
     if (inst_type == ChannelType::synth)
         v = audiosynth->voices[channel_index];
-	else // Implicitly ChannelType::file
+    else // Implicitly ChannelType::file
         v = audiosampler->voices[channel_index];
 
-	// Override frequency if a new one is provided
+    // Override frequency if a new one is provided
     if (f != -9999)
     {
         v->stg_base_freq = NoteFreq(f);
@@ -393,21 +393,21 @@ void GetFX(int channel_index, ChannelType inst_type, int f, int fx1, int fx1_p, 
     if (fx1 != -1 && fx1_p != -1)
     {
         // Apply FX1 logic
-		DoFX(channel_index, inst_type, fx1, fx1_p, t);
+        DoFX(channel_index, inst_type, fx1, fx1_p, t);
     }
 
     // Apply effect 2
     if (fx2 != -1 && fx2_p != -1)
     {
         // Apply FX2 logic
-		DoFX(channel_index, inst_type, fx2, fx2_p, t);
+        DoFX(channel_index, inst_type, fx2, fx2_p, t);
     }
 
     // Apply effect 3
     if (fx3 != -1 && fx3_p != -1)
     {
         // Apply FX3 logic
-		DoFX(channel_index, inst_type, fx3, fx3_p, t);
+        DoFX(channel_index, inst_type, fx3, fx3_p, t);
     }
 
 }
@@ -428,9 +428,9 @@ void PlayStepPhrase(int channel_index, int playing_phrase, int step_ptr)
         return;
     auto f = cur_phrase->arr[step_ptr][0];
     auto i = cur_phrase->arr[step_ptr][1];
-	auto fx1 = cur_phrase->arr[step_ptr][2];
+    auto fx1 = cur_phrase->arr[step_ptr][2];
     auto fx1_p = cur_phrase->arr[step_ptr][3];
-	auto fx2 = cur_phrase->arr[step_ptr][4];
+    auto fx2 = cur_phrase->arr[step_ptr][4];
     auto fx2_p = cur_phrase->arr[step_ptr][5];
     auto fx3 = cur_phrase->arr[step_ptr][6];
     auto fx3_p = cur_phrase->arr[step_ptr][7];
@@ -487,7 +487,7 @@ void PlayStepPhrase(int channel_index, int playing_phrase, int step_ptr)
             v->resonance = instrumentlist[i]->resonance;
             v->waveform = instrumentlist[i]->waveform;
             v->filter = instrumentlist[i]->filter;
-			v->my_bpm = bpm.load();
+            v->my_bpm = bpm.load();
             v->vibrato_freq = 0;
             v->vibrato_amplitude = 0;
             v->vibrato_offset = 0;
@@ -587,7 +587,7 @@ void PlayStepPhrase(int channel_index, int playing_phrase, int step_ptr)
             v->will_start_playing = true;
         }
     }
-	// Should we apply a fequency change to the channel or an effect? If yes, then apply it
+    // Should we apply a fequency change to the channel or an effect? If yes, then apply it
     else if (f != -9999 || (fx1 != -1 && fx1_p != -1) || (fx2 != -1 && fx2_p != -1) || (fx3 != -1 && fx3_p != -1))
     {
         // Get playing chain tranposition
@@ -772,7 +772,7 @@ int DeepCopyChain(int chain_index)
             // Only clone if the index exists
             else if (GetAt(&phraselist, chainlist[r]->arr[i]) != nullptr)
             {
-				int to_copy = chainlist[r]->arr[i];
+                int to_copy = chainlist[r]->arr[i];
                 chainlist[r]->arr[i] = DeepCopyPhrase(to_copy);
                 copied_phrases_key.push_back(to_copy);
                 copied_phrases_value.push_back(chainlist[r]->arr[i]);
@@ -896,12 +896,12 @@ void DoTick()
         }
 
         // Save the ticknumber in case we need to catch up
-		int saved_ticknumber = ticknumber;
+        int saved_ticknumber = ticknumber;
 
         // Does a catchup need to occur?
         if (channellist[i].catchup_ticks > 0)
         {
-			ticknumber = channellist[i].delay_tick_offsetter;
+            ticknumber = channellist[i].delay_tick_offsetter;
         }
 
         // Advance
@@ -915,10 +915,10 @@ void DoTick()
                 {
                     auto play_chain = songgrid[channellist[i].chain_ptr][i];
                     int play_phrase = -1;
-                    if (play_chain != -1)
+                    if (GetAt(&chainlist, play_chain) != nullptr)
                         play_phrase = channellist[i].playing_phrase == -1 ? chainlist[play_chain]->arr[channellist[i].phrase_ptr] : channellist[i].playing_phrase.load();
                     // Phrase before FX
-                    if (play_phrase != -1)
+                    if (GetAt(&phraselist, play_phrase) != nullptr)
                     {
                         auto fx1 = phraselist[play_phrase]->arr[channellist[i].step_ptr][2];
                         auto fx1_p = phraselist[play_phrase]->arr[channellist[i].step_ptr][3];
@@ -933,9 +933,9 @@ void DoTick()
                 // Table before FX
                 auto play_chain = songgrid[channellist[i].chain_ptr][i];
                 int play_phrase = -1;
-                if (play_chain != -1)
+                if (GetAt(&chainlist, play_chain) != nullptr)
                     play_phrase = chainlist[play_chain]->arr[channellist[i].phrase_ptr];
-                if (play_phrase != -1)
+                if (GetAt(&phraselist, play_phrase) != nullptr)
                 {
                     auto inst = GetAt(&instrumentlist, phraselist[play_phrase]->arr[channellist[i].step_ptr][1]);
                     int play_table;
@@ -943,7 +943,7 @@ void DoTick()
                         play_table = -1;
                     else
                         play_table = channellist[i].playing_table == -1 ? inst->table_index : channellist[i].playing_table.load();
-                    if (play_table != -1)
+                    if (GetAt(&tablelist, play_table) != nullptr)
                     {
                         auto fx1 = tablelist[play_table]->arr[channellist[i].tick_ptr][1];
                         auto fx1_p = tablelist[play_table]->arr[channellist[i].tick_ptr][2];
@@ -956,7 +956,7 @@ void DoTick()
                 }
             }
 
-			// If we encountered a delay, we need to break out of this channel's execution
+            // If we encountered a delay, we need to break out of this channel's execution
             if (channellist[i].delay_ticks > 0)
             {
                 // Don't forget to account for the first tick skipped!
@@ -966,7 +966,7 @@ void DoTick()
                 break;
             }
 
-			// Handle different depending on whether this is real-time or we are catching up to real-time.
+            // Handle different depending on whether this is real-time or we are catching up to real-time.
             if (ticknumber % std::max(1, tps) == 0)
             {
                 // Step the channel sequencers
@@ -984,19 +984,19 @@ void DoTick()
             else if (!audiosampler->voices[i]->start_playing && !audiosampler->voices[i]->will_start_playing && channellist[i].catchup_ticks <= 0)
                 continue;
 
-			// Do not run tick-level automation stuff on catchup ticks - This is to be played relative to the start of a step, so if the step is delayed, the automation should be delayed as well.
+            // Do not run tick-level automation stuff on catchup ticks - This is to be played relative to the start of a step, so if the step is delayed, the automation should be delayed as well.
             if (channellist[i].catchup_ticks <= 0)
             {
                 SubStepTickHelper(i);
             }
 
-			// Decrement catchup ticks
+            // Decrement catchup ticks
             if (channellist[i].catchup_ticks > 0)
             {
                 ticknumber++;
                 channellist[i].catchup_ticks--;
             }
-		} while (channellist[i].catchup_ticks > 0);
+        } while (channellist[i].catchup_ticks > 0);
 
         // Restore ticknumber
         ticknumber = saved_ticknumber;
@@ -1028,7 +1028,7 @@ void DrawOptionsUI(int position)
     for (int i = 0; i < options_count; i++)
     {
         // Draw the setting
-        geptr->DrawTextString(0, 3 + i, geptr->entity, global_settings->setting_labels[i], 
+        geptr->DrawTextString(0, 3 + i, geptr->entity, global_settings->setting_labels[i],
             i == position && global_settings->setting_types[i] == settings::button ? primary_text_b : primary_text_a);
         // Draw the value
         if (global_settings->setting_types[i] == settings::fourbithex)
@@ -1049,7 +1049,7 @@ void DrawOptionsUI(int position)
     }
 
     // Draw the version number in the bottom left corner
-	geptr->DrawTextString(0, geptr->GetCanvasH()-1, geptr->entity, "V" + std::to_string(VERSION_MAJOR) + "." + std::to_string(VERSION_MINOR) + "." + std::to_string(VERSION_PATCH) + "-" + std::to_string(VERSION_BUILD), primary_text_a);
+    geptr->DrawTextString(0, geptr->GetCanvasH() - 1, geptr->entity, "V" + std::to_string(VERSION_MAJOR) + "." + std::to_string(VERSION_MINOR) + "." + std::to_string(VERSION_PATCH) + "-" + std::to_string(VERSION_BUILD), primary_text_a);
 }
 
 // Draw Song Editor UI
@@ -1107,13 +1107,13 @@ void DrawSongUI(int off_x, int off_y)
             // Is the cursor currently hovering this cell? Set color accordingly
             color thiscolor = (
                 /* Condition: */
-                    (x == cursor_x && y == cursor_y) || 
-                    (multi_select && x + off_x >= SDL_min(multi_select_start_x, cursor_x + off_x) && x + off_x <= SDL_max(multi_select_start_x, cursor_x + off_x) &&
-                        y + off_y >= SDL_min(multi_select_start_y,cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+                (x == cursor_x && y == cursor_y) ||
+                (multi_select && x + off_x >= SDL_min(multi_select_start_x, cursor_x + off_x) && x + off_x <= SDL_max(multi_select_start_x, cursor_x + off_x) &&
+                    y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
                 /* True */
-                    ? primary_text_b : 
+                ? primary_text_b :
                 /* False */
-                    primary_text_a
+                primary_text_a
                 );
 
             // Get the current song grid value
@@ -1364,15 +1364,15 @@ void DrawPhraseUI(int off_y)
 
         // Note -
         thiscolor = (
-                /* Condition: */
-                    (0 == cursor_x && y == cursor_y) || 
-                    (multi_select && 0 >= SDL_min(multi_select_start_x, cursor_x) && 0 <= SDL_max(multi_select_start_x, cursor_x) &&
-                        y + off_y >= SDL_min(multi_select_start_y,cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
-                /* True */
-                    ? primary_text_b : 
-                /* False */
-                    primary_text_a
-                );
+            /* Condition: */
+            (0 == cursor_x && y == cursor_y) ||
+            (multi_select && 0 >= SDL_min(multi_select_start_x, cursor_x) && 0 <= SDL_max(multi_select_start_x, cursor_x) &&
+                y + off_y >= SDL_min(multi_select_start_y, cursor_y + off_y) && y + off_y <= SDL_max(multi_select_start_y, cursor_y + off_y))
+            /* True */
+            ? primary_text_b :
+            /* False */
+            primary_text_a
+            );
 
         // Get the current phrase grid value
         int note = phraselist[open_phrase]->arr[y + off_y][0];
@@ -2600,7 +2600,7 @@ void EditorControl()
                 else
                 {
                     // Load the song file
-					DoLoad(selected_path);
+                    DoLoad(selected_path);
                 }
             }
             // Go up a directory
@@ -2744,9 +2744,9 @@ void EditorControl()
                 }
                 if (global_settings->setting_labels[position] == "LOAD")
                 {
-					global_settings->loading_menu = true;
-					cursor_y = 0;
-					sample_offset_y = 0;
+                    global_settings->loading_menu = true;
+                    cursor_y = 0;
+                    sample_offset_y = 0;
                 }
                 if (global_settings->setting_labels[position] == "QUIT")
                 {
@@ -2795,15 +2795,16 @@ void EditorControl()
             // Deep copy the phrase and replace it here in the chain
             songgrid[cursor_y + offset_y][cursor_x + offset_x] = DeepCopyChain(songgrid[cursor_y + offset_y][cursor_x + offset_x]);
             // Exit multi-select mode
-			multi_select = false;
+            multi_select = false;
         }
         else
         {
             // Handle play button
             if (inp->is_start_pressed() && pause_song == true)
             {
-                StopAllChannels();
+                // A note preview can leave the tick thread running: stop it before changing playback state
                 StopSequenceThread();
+                StopAllChannels();
                 // Should play flag
                 bool dont_play = true;
                 // Set the song ptr position for only this channel
@@ -2825,7 +2826,7 @@ void EditorControl()
             if (inp->is_select_pressed() && inp->doubleclick && !multi_select)
             {
                 // Mute/unmute currently hovering channel
-				channellist[cursor_x + offset_x].muted = !channellist[cursor_x + offset_x].muted;
+                channellist[cursor_x + offset_x].muted = !channellist[cursor_x + offset_x].muted;
             }
 
             // Modify value
@@ -2867,35 +2868,35 @@ void EditorControl()
 
             // Do actions given the context --
 
-			// Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
+            // Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
             if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_song)
             {
                 if (inp->is_a_pressed())
                 {
                     // Get the dimensions of the clipboard
-					int cw = multi_select_clipboard[0].size();
-					int ch = multi_select_clipboard.size();
+                    int cw = multi_select_clipboard[0].size();
+                    int ch = multi_select_clipboard.size();
                     // Insert a blank space vertically for the pasted values
                     if (!inp->is_shift_down())
                     {
                         for (int y = rowcount - 1; y >= cursor_y + offset_y; y--)
                         {
-						    for (int x = 0; x < cw; x++)
-						    {
+                            for (int x = 0; x < cw; x++)
+                            {
                                 if (y < (cursor_y + offset_y) + ch)
-								    songgrid[y][x + cursor_x + offset_x] = -1;
-							    else if (y - ch >= 0)
-								    songgrid[y][x + cursor_x + offset_x] = songgrid[y - ch][x + cursor_x + offset_x];
-						    }
+                                    songgrid[y][x + cursor_x + offset_x] = -1;
+                                else if (y - ch >= 0)
+                                    songgrid[y][x + cursor_x + offset_x] = songgrid[y - ch][x + cursor_x + offset_x];
+                            }
                         }
                     }
-					// Paste the clipboard values into the songgrid
+                    // Paste the clipboard values into the songgrid
                     for (int y = 0; y < ch; y++)
                     {
                         for (int x = 0; x < cw; x++)
                         {
-							if (y + cursor_y + offset_y < rowcount && x + cursor_x + offset_x < channelcount)
-							    songgrid[y + cursor_y + offset_y][x + cursor_x + offset_x] = multi_select_clipboard[y][x];
+                            if (y + cursor_y + offset_y < rowcount && x + cursor_x + offset_x < channelcount)
+                                songgrid[y + cursor_y + offset_y][x + cursor_x + offset_x] = multi_select_clipboard[y][x];
                         }
                     }
                 }
@@ -2937,12 +2938,12 @@ void EditorControl()
                 if (inp->is_b_pressed())
                     songgrid[cursor_y + offset_y][cursor_x + offset_x] = -1;
             }
-			// Enter multi select mode
+            // Enter multi select mode
             else if (inp->is_select_down() && inp->is_b_pressed() && !multi_select)
             {
                 multi_select = true;
-				multi_select_start_x = cursor_x + offset_x;
-				multi_select_start_y = cursor_y + offset_y;
+                multi_select_start_x = cursor_x + offset_x;
+                multi_select_start_y = cursor_y + offset_y;
             }
             // Expand multi select automatically
             else if (inp->is_select_down() && inp->is_b_pressed() && multi_select)
@@ -2955,15 +2956,15 @@ void EditorControl()
                     cursor_x = song_grid_w - 1;
                 }
                 // Mode 2:
-				// If the cursor has already reached the edge of the screen, make the top of the select box the top of the screen
-				// and the bottom of the selection box the bottom of the screen
+                // If the cursor has already reached the edge of the screen, make the top of the select box the top of the screen
+                // and the bottom of the selection box the bottom of the screen
                 else if (cursor_y != song_grid_h - 1)
                 {
-					multi_select_start_y = offset_y;
-					cursor_y = song_grid_h - 1;
+                    multi_select_start_y = offset_y;
+                    cursor_y = song_grid_h - 1;
                 }
             }
-			// Cut and exit multi select mode
+            // Cut and exit multi select mode
             else if (inp->is_select_down() && inp->is_a_pressed() && multi_select)
             {
                 multi_select = false;
@@ -2985,7 +2986,7 @@ void EditorControl()
                         multi_select_clipboard[y - sy].push_back(songgrid[y][x]);
                     }
                 }
-				// Loop through each cell in the selection box and delete it 
+                // Loop through each cell in the selection box and delete it 
                 for (int y = sy; y <= ey; y++)
                 {
                     for (int x = sx; x <= ex; x++)
@@ -2994,30 +2995,30 @@ void EditorControl()
                         songgrid[y][x] = -1;
                     }
                 }
-				// Pull all values below up the amount that the selection box was tall (ey - sy + 1)
+                // Pull all values below up the amount that the selection box was tall (ey - sy + 1)
                 for (int y = sy; y < rowcount; y++)
                 {
                     for (int x = sx; x <= ex; x++)
                     {
-						// Pull up the value below
+                        // Pull up the value below
                         if (y + (ey - sy + 1) < rowcount)
                         {
                             songgrid[y][x] = songgrid[y + (ey - sy + 1)][x];
                             songgrid[y + (ey - sy + 1)][x] = -1;
                         }
-						else
-							songgrid[y][x] = -1;
+                        else
+                            songgrid[y][x] = -1;
                     }
                 }
             }
-			// Copy and exit multi select mode
+            // Copy and exit multi select mode
             else if (inp->is_b_pressed() && multi_select)
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_song;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
-				// Loop through each cell in the selection box and copy it to the clipboard
+                // Loop through each cell in the selection box and copy it to the clipboard
                 int sx = SDL_min(cursor_x + offset_x, multi_select_start_x);
                 int ex = SDL_max(cursor_x + offset_x, multi_select_start_x);
                 int sy = SDL_min(cursor_y + offset_y, multi_select_start_y);
@@ -3130,8 +3131,9 @@ void EditorControl()
             // Handle play button
             if (inp->is_start_pressed() && pause_song == true)
             {
-                StopAllChannels();
+                // A note preview can leave the tick thread running: stop it before changing playback state
                 StopSequenceThread();
+                StopAllChannels();
                 // Set the song ptr position for only this channel
                 playing_channel = open_channel;
                 channellist[playing_channel].chain_ptr = open_chain_index;
@@ -3550,8 +3552,9 @@ void EditorControl()
             // Handle play button
             if (inp->is_start_pressed() && pause_song == true)
             {
-                StopAllChannels();
+                // A note preview can leave the tick thread running: stop it before changing playback state
                 StopSequenceThread();
+                StopAllChannels();
                 // Set the song ptr position for only this channel
                 playing_channel = open_channel;
                 channellist[playing_channel].chain_ptr = open_chain_index;
@@ -3622,13 +3625,13 @@ void EditorControl()
             {
                 if (inp->is_a_pressed())
                 {
-					// Because X is not universal in phrases, snap to the copied X value for the paste
+                    // Because X is not universal in phrases, snap to the copied X value for the paste
                     // (Unless it's copying effects in a proper place)
                     if (!(((cursor_x == 2 || cursor_x == 4 || cursor_x == 6) &&
                         (multi_select_start_x == 2 || multi_select_start_x == 4 || multi_select_start_x == 6))
                         ||
-                       ((cursor_x == 3 || cursor_x == 5 || cursor_x == 7) &&
-                        (multi_select_start_x == 3 || multi_select_start_x == 5 || multi_select_start_x == 7))))
+                        ((cursor_x == 3 || cursor_x == 5 || cursor_x == 7) &&
+                            (multi_select_start_x == 3 || multi_select_start_x == 5 || multi_select_start_x == 7))))
                         cursor_x = multi_select_start_x;
                     // Get the dimensions of the clipboard
                     int cw = multi_select_clipboard[0].size();
@@ -3804,8 +3807,8 @@ void EditorControl()
                     // Handle deletes
                     if (inp->is_b_pressed())
                     {
-						phraselist[open_phrase]->arr[cursor_y + phrase_offset_y][cursor_x] = -1; // Clear effect
-						phraselist[open_phrase]->arr[cursor_y + phrase_offset_y][cursor_x + 1] = -1; // Clear effect param
+                        phraselist[open_phrase]->arr[cursor_y + phrase_offset_y][cursor_x] = -1; // Clear effect
+                        phraselist[open_phrase]->arr[cursor_y + phrase_offset_y][cursor_x + 1] = -1; // Clear effect param
                     }
                 }
 
@@ -4053,7 +4056,7 @@ void EditorControl()
             }
             else
             {
-				// Clamp the cursor and offset to the phrase grid
+                // Clamp the cursor and offset to the phrase grid
                 cursor_x = SDL_clamp(cursor_x, 0, phrase_grid_w - 1);
             }
 
@@ -4774,8 +4777,8 @@ void EditorControl()
                 if (!(((cursor_x == 1 || cursor_x == 3 || cursor_x == 5) &&
                     (multi_select_start_x == 1 || multi_select_start_x == 3 || multi_select_start_x == 5))
                     ||
-                   ((cursor_x == 2 || cursor_x == 4 || cursor_x == 6) &&
-                    (multi_select_start_x == 2 || multi_select_start_x == 4 || multi_select_start_x == 6))))
+                    ((cursor_x == 2 || cursor_x == 4 || cursor_x == 6) &&
+                        (multi_select_start_x == 2 || multi_select_start_x == 4 || multi_select_start_x == 6))))
                     cursor_x = multi_select_start_x;
                 // Get the dimensions of the clipboard
                 int cw = multi_select_clipboard[0].size();
@@ -5459,13 +5462,26 @@ bool DoLoad(std::string loaded_file_name)
     for (int c = 0; c < channelcount; c++)
         channellist[c].muted = false;
 
+    // Forget where the previous song's playback stopped
+    for (int c = 0; c < channelcount; c++)
+    {
+        auto& ch = channellist[c];
+        ch.chain_ptr = 0; ch.phrase_ptr = 0; ch.step_ptr = 0; ch.tick_ptr = 0;
+        ch.playing_chain = -1; ch.playing_phrase = -1; ch.playing_table = -1;
+        ch.playing_instrument = -1; ch.playing_freq = -9999;
+        ch.delay_ticks = 0; ch.delay_tick_offsetter = 0; ch.catchup_ticks = 0;
+        ch.cant_play = false; ch.first_delay_passed = true; ch.skip_next_fx = false;
+        audiosynth->voices[c]->start_playing = false;
+        audiosampler->voices[c]->start_playing = false;
+    }
+
     // Test if the file exists
     if (!FileExists(loaded_file_name))
         return false;
 
     // Delete all sounds from memory
     for (int s = 0; s < geptr->GetSoundCount(); s++)
-	    geptr->DeleteSound(s);
+        ReleaseSound(s); // detaches any voice still using the sound, then frees it
 
     // Cleanup all dynamically allocated data
     delete[] songgrid;
@@ -5528,14 +5544,14 @@ bool DoLoad(std::string loaded_file_name)
     open_sample = -1;
     open_table = -1;
 
-	// Load the name of the file
-	file_name = loaded_file_name.substr(loaded_file_name.find_last_of("\\") + 1);
+    // Load the name of the file
+    file_name = loaded_file_name.substr(loaded_file_name.find_last_of("\\") + 1);
     // Remove the file extension
     if (file_name.find(file_ext) != std::string::npos)
         file_name = file_name.substr(0, file_name.find(file_ext));
     // Truncate to 10 chars
     if (file_name.size() > 10)
-		file_name = file_name.substr(0, 10);
+        file_name = file_name.substr(0, 10);
 
     std::string state = "";
     std::ifstream file(loaded_file_name);
@@ -5557,49 +5573,49 @@ bool DoLoad(std::string loaded_file_name)
         {
             if (str != ";")
             {
-				// Get the name of the saved property
-				std::string name = str.substr(0, str.find(" : "));
+                // Get the name of the saved property
+                std::string name = str.substr(0, str.find(" : "));
                 // Get the value of the saved property
                 int start = str.find(" : ") + 3;
                 int f = str.find("_");
                 int end = f - start;
-				std::string value = str.substr(start, end);
-				// Find the name's index and then set the value to the property at that index
+                std::string value = str.substr(start, end);
+                // Find the name's index and then set the value to the property at that index
                 for (int i = 0; i < global_settings->setting_labels.size(); i++)
                 {
-					if (global_settings->setting_labels[i] == name)
-					{
-						(*global_settings->setting_pointers[i]) = std::stoi(value);
-						break;
-					}
+                    if (global_settings->setting_labels[i] == name)
+                    {
+                        (*global_settings->setting_pointers[i]) = std::stoi(value);
+                        break;
+                    }
                 }
             }
-		}
-		else if (state == "-=SONG=-")
-		{
+        }
+        else if (state == "-=SONG=-")
+        {
             if (str != ";")
-			{
+            {
                 // Get the y value
-				int start = str.find("y") + 1;
-				int f = str.find("x");
-				int end = f - start;
-				int y = std::stoi(str.substr(start, end));
-				// Get the x value
-				start = str.find("x") + 1;
-				f = str.find(" : ");
-				end = f - start;
-				int x = std::stoi(str.substr(start, end));
-				// Get the cell value
-				start = str.find(" : ") + 3;
-				f = str.find("_");
-				end = f - start;
-				int cell_value = std::stoi(str.substr(start, end));
-				// Set the cell value
-				songgrid[y][x] = cell_value;
+                int start = str.find("y") + 1;
+                int f = str.find("x");
+                int end = f - start;
+                int y = std::stoi(str.substr(start, end));
+                // Get the x value
+                start = str.find("x") + 1;
+                f = str.find(" : ");
+                end = f - start;
+                int x = std::stoi(str.substr(start, end));
+                // Get the cell value
+                start = str.find(" : ") + 3;
+                f = str.find("_");
+                end = f - start;
+                int cell_value = std::stoi(str.substr(start, end));
+                // Set the cell value
+                songgrid[y][x] = cell_value;
             }
-		}
-		else if (state == "-=CHAINS=-")
-		{
+        }
+        else if (state == "-=CHAINS=-")
+        {
             if (str != ";")
             {
                 // Get the y value
@@ -5609,7 +5625,7 @@ bool DoLoad(std::string loaded_file_name)
                 int y = std::stoi(str.substr(start, end));
 
                 // Create the chain
-			    InsertAt(&chainlist, y, new chain());
+                InsertAt(&chainlist, y, new chain());
 
                 {
                     // Find the arr
@@ -5654,8 +5670,8 @@ bool DoLoad(std::string loaded_file_name)
                 }
             }
         }
-		else if (state == "-=PHRASES=-")
-		{
+        else if (state == "-=PHRASES=-")
+        {
             if (str != ";")
             {
                 // Get the y value
@@ -5691,9 +5707,9 @@ bool DoLoad(std::string loaded_file_name)
                     }
                 }
             }
-		}
-		else if (state == "-=INSTRUMENTS=-")
-		{
+        }
+        else if (state == "-=INSTRUMENTS=-")
+        {
             if (str != ";")
             {
                 // Get the y value
@@ -5705,26 +5721,26 @@ bool DoLoad(std::string loaded_file_name)
                 // Create the instrument
                 InsertAt(&instrumentlist, y, new instrument());
 
-				// Get all properties of the instrument
-				instrumentlist[y]->type = static_cast<ChannelType>(RipInstrumentProperty("type", str));
-				instrumentlist[y]->detune_edit = RipInstrumentProperty("detune_edit", str);
-				instrumentlist[y]->detune = RipInstrumentProperty("detune", str);
-				instrumentlist[y]->volume_edit = RipInstrumentProperty("volume_edit", str);
-				instrumentlist[y]->volume = RipInstrumentProperty("volume", str);
-				instrumentlist[y]->volume_freq = RipInstrumentProperty("volume_freq", str);
-				instrumentlist[y]->pan_edit = RipInstrumentProperty("pan_edit", str);
-				instrumentlist[y]->panning = RipInstrumentProperty("panning", str);
-				instrumentlist[y]->pan_freq = RipInstrumentProperty("pan_freq", str);
-				instrumentlist[y]->pitch_freq_edit = RipInstrumentProperty("pitch_freq_edit", str);
-				instrumentlist[y]->pitch_freq = RipInstrumentProperty("pitch_freq", str);
-				instrumentlist[y]->cutoff_edit = RipInstrumentProperty("cutoff_edit", str);
-				instrumentlist[y]->cutoff = RipInstrumentProperty("cutoff", str);
-				instrumentlist[y]->cutoff_freq = RipInstrumentProperty("cutoff_freq", str);
-				instrumentlist[y]->resonance_edit = RipInstrumentProperty("resonance_edit", str);
-				instrumentlist[y]->resonance = RipInstrumentProperty("resonance", str);
-				instrumentlist[y]->resonance_freq = RipInstrumentProperty("resonance_freq", str);
-				instrumentlist[y]->waveform = static_cast<SynthWaveForm>(RipInstrumentProperty("waveform", str));
-				instrumentlist[y]->filter = static_cast<FilterType>(RipInstrumentProperty("filter", str));
+                // Get all properties of the instrument
+                instrumentlist[y]->type = static_cast<ChannelType>(RipInstrumentProperty("type", str));
+                instrumentlist[y]->detune_edit = RipInstrumentProperty("detune_edit", str);
+                instrumentlist[y]->detune = RipInstrumentProperty("detune", str);
+                instrumentlist[y]->volume_edit = RipInstrumentProperty("volume_edit", str);
+                instrumentlist[y]->volume = RipInstrumentProperty("volume", str);
+                instrumentlist[y]->volume_freq = RipInstrumentProperty("volume_freq", str);
+                instrumentlist[y]->pan_edit = RipInstrumentProperty("pan_edit", str);
+                instrumentlist[y]->panning = RipInstrumentProperty("panning", str);
+                instrumentlist[y]->pan_freq = RipInstrumentProperty("pan_freq", str);
+                instrumentlist[y]->pitch_freq_edit = RipInstrumentProperty("pitch_freq_edit", str);
+                instrumentlist[y]->pitch_freq = RipInstrumentProperty("pitch_freq", str);
+                instrumentlist[y]->cutoff_edit = RipInstrumentProperty("cutoff_edit", str);
+                instrumentlist[y]->cutoff = RipInstrumentProperty("cutoff", str);
+                instrumentlist[y]->cutoff_freq = RipInstrumentProperty("cutoff_freq", str);
+                instrumentlist[y]->resonance_edit = RipInstrumentProperty("resonance_edit", str);
+                instrumentlist[y]->resonance = RipInstrumentProperty("resonance", str);
+                instrumentlist[y]->resonance_freq = RipInstrumentProperty("resonance_freq", str);
+                instrumentlist[y]->waveform = static_cast<SynthWaveForm>(RipInstrumentProperty("waveform", str));
+                instrumentlist[y]->filter = static_cast<FilterType>(RipInstrumentProperty("filter", str));
                 instrumentlist[y]->pw_edit = RipInstrumentProperty("pw_edit", str);
                 instrumentlist[y]->pulse_width = RipInstrumentProperty("pulse_width", str);
                 instrumentlist[y]->pulse_width_freq = RipInstrumentProperty("pulse_width_freq", str);
@@ -5736,9 +5752,9 @@ bool DoLoad(std::string loaded_file_name)
                 instrumentlist[y]->loop = RipInstrumentProperty("loop", str);
                 instrumentlist[y]->table_index = RipInstrumentProperty("table_index", str);
             }
-		}
-		else if (state == "-=SAMPLES=-")
-		{
+        }
+        else if (state == "-=SAMPLES=-")
+        {
             if (str != ";")
             {
                 // Get the y value
@@ -5751,12 +5767,12 @@ bool DoLoad(std::string loaded_file_name)
                 InsertAt(&samplelist, y, new sample());
 
                 // Get the path to the sound sample in windows
-				start = str.find("path=\"") + 6;
-				end = str.find("\"", start);
-				samplelist[y]->path = str.substr(start, end - start);
-				samplelist[y]->sound_index = geptr->AddSound(samplelist[y]->path.c_str());
+                start = str.find("path=\"") + 6;
+                end = str.find("\"", start);
+                samplelist[y]->path = str.substr(start, end - start);
+                samplelist[y]->sound_index = geptr->AddSound(samplelist[y]->path.c_str());
             }
-		}
+        }
         else if (state == "-=TABLES=-")
         {
             if (str != ";")
@@ -5768,7 +5784,7 @@ bool DoLoad(std::string loaded_file_name)
                 int y = std::stoi(str.substr(start, end));
 
                 // Create the table
-                InsertAt(&tablelist , y, new table());
+                InsertAt(&tablelist, y, new table());
 
                 // Loop through all 16 rows
                 for (int index = 0; index < 16; index++)
@@ -5812,12 +5828,12 @@ double RipInstrumentProperty(std::string identifier, std::string str)
     if (str.find(identifier) == std::string::npos)
         return -1;
     identifier += "=";
-	// Find the identifier
-	int start = str.find(identifier) + identifier.size();
-	// Seek end
-	int end = start;
-	while (str[end] != ',' && str[end] != '_') end++;
-	// Get the value
-	std::string value = str.substr(start, end - start);
-	return std::stod(value);
+    // Find the identifier
+    int start = str.find(identifier) + identifier.size();
+    // Seek end
+    int end = start;
+    while (str[end] != ',' && str[end] != '_') end++;
+    // Get the value
+    std::string value = str.substr(start, end - start);
+    return std::stod(value);
 }

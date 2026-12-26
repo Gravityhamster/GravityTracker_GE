@@ -2803,6 +2803,7 @@ void EditorControl()
             if (inp->is_start_pressed() && pause_song == true)
             {
                 StopAllChannels();
+                StopSequenceThread();
                 // Should play flag
                 bool dont_play = true;
                 // Set the song ptr position for only this channel
@@ -3130,6 +3131,7 @@ void EditorControl()
             if (inp->is_start_pressed() && pause_song == true)
             {
                 StopAllChannels();
+                StopSequenceThread();
                 // Set the song ptr position for only this channel
                 playing_channel = open_channel;
                 channellist[playing_channel].chain_ptr = open_chain_index;
@@ -3549,6 +3551,7 @@ void EditorControl()
             if (inp->is_start_pressed() && pause_song == true)
             {
                 StopAllChannels();
+                StopSequenceThread();
                 // Set the song ptr position for only this channel
                 playing_channel = open_channel;
                 channellist[playing_channel].chain_ptr = open_chain_index;

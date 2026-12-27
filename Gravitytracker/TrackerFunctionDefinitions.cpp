@@ -2969,6 +2969,7 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_song;
+                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
@@ -3016,6 +3017,7 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_song;
+                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
@@ -3205,7 +3207,7 @@ void EditorControl()
                 if (inp->is_a_pressed())
                 {
                     // Because X is not universal in chains, snap to the copied X value for the paste
-                    cursor_x = multi_select_start_x;
+                    cursor_x = multi_select_clipboard_x;
                     // Get the dimensions of the clipboard
                     int cw = multi_select_clipboard[0].size();
                     int ch = multi_select_clipboard.size();
@@ -3351,6 +3353,7 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_chain;
+                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
@@ -3416,6 +3419,7 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_chain;
+                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
@@ -3628,11 +3632,11 @@ void EditorControl()
                     // Because X is not universal in phrases, snap to the copied X value for the paste
                     // (Unless it's copying effects in a proper place)
                     if (!(((cursor_x == 2 || cursor_x == 4 || cursor_x == 6) &&
-                        (multi_select_start_x == 2 || multi_select_start_x == 4 || multi_select_start_x == 6))
+                        (multi_select_clipboard_x == 2 || multi_select_clipboard_x == 4 || multi_select_clipboard_x == 6))
                         ||
                         ((cursor_x == 3 || cursor_x == 5 || cursor_x == 7) &&
-                            (multi_select_start_x == 3 || multi_select_start_x == 5 || multi_select_start_x == 7))))
-                        cursor_x = multi_select_start_x;
+                        (multi_select_clipboard_x == 3 || multi_select_clipboard_x == 5 || multi_select_clipboard_x == 7))))
+                        cursor_x = multi_select_clipboard_x;
                     // Get the dimensions of the clipboard
                     int cw = multi_select_clipboard[0].size();
                     int ch = multi_select_clipboard.size();
@@ -3886,6 +3890,7 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_phrase;
+                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
@@ -3933,6 +3938,7 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_phrase;
+                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
@@ -4775,11 +4781,11 @@ void EditorControl()
                 // Because X is not universal in tables, snap to the copied X value for the paste
                 // (Unless it's copying effects in a proper place)
                 if (!(((cursor_x == 1 || cursor_x == 3 || cursor_x == 5) &&
-                    (multi_select_start_x == 1 || multi_select_start_x == 3 || multi_select_start_x == 5))
+                    (multi_select_clipboard_x == 1 || multi_select_clipboard_x == 3 || multi_select_clipboard_x == 5))
                     ||
                     ((cursor_x == 2 || cursor_x == 4 || cursor_x == 6) &&
-                        (multi_select_start_x == 2 || multi_select_start_x == 4 || multi_select_start_x == 6))))
-                    cursor_x = multi_select_start_x;
+                        (multi_select_clipboard_x == 2 || multi_select_clipboard_x == 4 || multi_select_clipboard_x == 6))))
+                    cursor_x = multi_select_clipboard_x;
                 // Get the dimensions of the clipboard
                 int cw = multi_select_clipboard[0].size();
                 int ch = multi_select_clipboard.size();
@@ -4953,6 +4959,7 @@ void EditorControl()
         {
             multi_select = false;
             multi_select_clipboard_type = m_table;
+            multi_select_clipboard_x = multi_select_start_x;
             // Clear the clipboard
             multi_select_clipboard.clear();
             // Loop through each cell in the selection box and copy it to the clipboard
@@ -5000,6 +5007,7 @@ void EditorControl()
         {
             multi_select = false;
             multi_select_clipboard_type = m_table;
+            multi_select_clipboard_x = multi_select_start_x;
             // Clear the clipboard
             multi_select_clipboard.clear();
             // Loop through each cell in the selection box and copy it to the clipboard

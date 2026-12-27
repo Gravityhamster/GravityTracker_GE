@@ -118,6 +118,7 @@ extern bool waiting_for_save; // Flag for if we are waiting for the keyboard to 
 extern std::string debug_string;
 extern bool multi_select; // Flag for if we are in multi-select mode
 extern int multi_select_start_x; // X coordinate of the start of the multi-select
+extern int multi_select_clipboard_x; // X coordinate of the start of the multi-select clipboard
 extern int multi_select_start_y; // Y coordinate of the start of the multi-select
 extern std::vector<std::vector<int>> multi_select_clipboard; // List of selected items for multi-select
 extern menu multi_select_clipboard_type; // Menu tab the clipboard is associated with

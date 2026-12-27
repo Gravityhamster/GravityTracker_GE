@@ -82,6 +82,7 @@ bool multi_select = false;
 std::vector<std::vector<int>> multi_select_clipboard;
 menu multi_select_clipboard_type = m_song;
 int multi_select_start_x = -1;
+int multi_select_clipboard_x = -1;
 int multi_select_start_y = -1;
 std::string debug_string = "";
 

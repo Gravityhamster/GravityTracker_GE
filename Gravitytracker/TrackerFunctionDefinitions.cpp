@@ -1069,9 +1069,9 @@ void DrawSongUI(int off_x, int off_y)
         for (int x = 0; x < w && x + off_x < channelcount; x++)
         {
             // Only draw if the channel has reported that it is allowed to play
-            if (channellist[x + off_x].cant_play == false)
+            if (channellist[x + off_x].cant_play == false && channellist[x + off_x].chain_ptr - off_y >= 0)
             {
-                geptr->DrawChar(4 + x * 5, 3 + channellist[x + off_x].chain_ptr, geptr->entity, '>');
+                geptr->DrawChar(4 + x * 5, 3 + channellist[x + off_x].chain_ptr - off_y, geptr->entity, '>');
                 geptr->DrawSetColor(4 + x * 5, 3 + channellist[x + off_x].chain_ptr, geptr->entity, primary_text_a);
             }
         }
@@ -1163,9 +1163,10 @@ void DrawChainUI(int off_y)
     if (((open_channel == playing_channel && open_chain_index == channellist[playing_channel].chain_ptr)
         || (channellist[open_channel].chain_ptr == open_chain_index && channellist[open_channel].cant_play == false && play_context == pt_song)) &&
         play_context != pt_phrase && play_context != pt_phrase_all &&
+        channellist[playing_channel].phrase_ptr - off_y >= 0 &&
         pause_song == false)
     {
-        geptr->DrawChar(4, 3 + channellist[playing_channel].phrase_ptr, geptr->entity, '>');
+        geptr->DrawChar(4, 3 + channellist[playing_channel].phrase_ptr - off_y, geptr->entity, '>');
         geptr->DrawSetColor(4, 3 + channellist[playing_channel].phrase_ptr, geptr->entity, primary_text_a);
     }
 
@@ -1328,10 +1329,11 @@ void DrawPhraseUI(int off_y)
         (channellist[open_channel].phrase_ptr == open_phrase_index && channellist[open_channel].chain_ptr == open_chain_index &&
             channellist[open_channel].cant_play == false && play_context == pt_song)
         ) &&
+        channellist[playing_channel].step_ptr - off_y >= 0 &&
         pause_song == false)
     {
-        geptr->DrawChar(4, 3 + channellist[playing_channel].step_ptr, geptr->entity, '>');
-        geptr->DrawSetColor(4, 3 + channellist[playing_channel].step_ptr, geptr->entity, primary_text_a);
+        geptr->DrawChar(4, 3 + channellist[playing_channel].step_ptr - off_y, geptr->entity, '>');
+        geptr->DrawSetColor(4, 3 + channellist[playing_channel].step_ptr - off_y, geptr->entity, primary_text_a);
     }
 
     // Menu title and phrase number

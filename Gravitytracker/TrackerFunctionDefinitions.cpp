@@ -65,6 +65,7 @@ InsertAt(std::vector<T*>* vec, int index, T* ptr)
         return;
     }
 
+    std::scoped_lock lock(audiosampler->batch_mutex, audiosynth->batch_mutex);
     // Fill with nulls up to and including index
     if (vec->size() <= (size_t)index)
         vec->resize((size_t)index + 1, nullptr);
@@ -150,8 +151,8 @@ static void ReleaseSound(int sound_index)
                 v->sound = nullptr;
             }
         }
+        geptr->DeleteSound(sound_index);
     }
-    geptr->DeleteSound(sound_index);
 }
 
 // Preview sample audio
@@ -1191,7 +1192,7 @@ void DrawChainUI(int off_y)
     geptr->DrawTextString(10, 2, geptr->entity, "TRPS", header_text_a);
 
     //Draw the chain grid
-    for (int y = 0; y < h && y + off_y < rowcount; y++)
+    for (int y = 0; y < h && y + off_y < chain::length; y++)
     {
         // Is the cursor currently hovering this cell? Set color accordingly
         color thiscolor = (
@@ -2871,7 +2872,7 @@ void EditorControl()
             // Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
             if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_song)
             {
-                if (inp->is_a_pressed())
+                if (inp->is_a_pressed()) //&& !multi_select_clipboard.empty())
                 {
                     // Get the dimensions of the clipboard
                     int cw = multi_select_clipboard[0].size();
@@ -2881,7 +2882,7 @@ void EditorControl()
                     {
                         for (int y = rowcount - 1; y >= cursor_y + offset_y; y--)
                         {
-                            for (int x = 0; x < cw; x++)
+                            for (int x = 0; x < cw && x + cursor_x + offset_x < channelcount; x++)
                             {
                                 if (y < (cursor_y + offset_y) + ch)
                                     songgrid[y][x + cursor_x + offset_x] = -1;
@@ -2893,7 +2894,7 @@ void EditorControl()
                     // Paste the clipboard values into the songgrid
                     for (int y = 0; y < ch; y++)
                     {
-                        for (int x = 0; x < cw; x++)
+                        for (int x = 0; x < cw && x + cursor_x + offset_x < channelcount; x++)
                         {
                             if (y + cursor_y + offset_y < rowcount && x + cursor_x + offset_x < channelcount)
                                 songgrid[y + cursor_y + offset_y][x + cursor_x + offset_x] = multi_select_clipboard[y][x];
@@ -2969,11 +2970,11 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_song;
-                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
                 int sx = SDL_min(cursor_x + offset_x, multi_select_start_x);
+                multi_select_clipboard_x = sx;
                 int ex = SDL_max(cursor_x + offset_x, multi_select_start_x);
                 int sy = SDL_min(cursor_y + offset_y, multi_select_start_y);
                 int ey = SDL_max(cursor_y + offset_y, multi_select_start_y);
@@ -3017,11 +3018,11 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_song;
-                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
                 int sx = SDL_min(cursor_x + offset_x, multi_select_start_x);
+                multi_select_clipboard_x = sx;
                 int ex = SDL_max(cursor_x + offset_x, multi_select_start_x);
                 int sy = SDL_min(cursor_y + offset_y, multi_select_start_y);
                 int ey = SDL_max(cursor_y + offset_y, multi_select_start_y);
@@ -3204,7 +3205,7 @@ void EditorControl()
             // Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
             if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_chain)
             {
-                if (inp->is_a_pressed())
+                if (inp->is_a_pressed() && !multi_select_clipboard.empty())
                 {
                     // Because X is not universal in chains, snap to the copied X value for the paste
                     cursor_x = multi_select_clipboard_x;
@@ -3353,11 +3354,11 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_chain;
-                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
                 int sx = SDL_min(cursor_x, multi_select_start_x);
+                multi_select_clipboard_x = sx;
                 int ex = SDL_max(cursor_x, multi_select_start_x);
                 int sy = SDL_min(cursor_y + chain_offset_y, multi_select_start_y);
                 int ey = SDL_max(cursor_y + chain_offset_y, multi_select_start_y);
@@ -3383,7 +3384,7 @@ void EditorControl()
                         if (x == 0)
                             chainlist[open_chain]->arr[y] = -1;
                         else
-                            chainlist[open_chain]->arr[y] = 0;
+                            chainlist[open_chain]->arr_transpose[y] = 0;
                     }
                 }
                 // Pull all values below up the amount that the selection box was tall (ey - sy + 1)
@@ -3419,11 +3420,11 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_chain;
-                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
                 int sx = SDL_min(cursor_x, multi_select_start_x);
+                multi_select_clipboard_x = sx;
                 int ex = SDL_max(cursor_x, multi_select_start_x);
                 int sy = SDL_min(cursor_y + chain_offset_y, multi_select_start_y);
                 int ey = SDL_max(cursor_y + chain_offset_y, multi_select_start_y);
@@ -3627,7 +3628,7 @@ void EditorControl()
             // Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
             if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_phrase)
             {
-                if (inp->is_a_pressed())
+                if (inp->is_a_pressed() && !multi_select_clipboard.empty())
                 {
                     // Because X is not universal in phrases, snap to the copied X value for the paste
                     // (Unless it's copying effects in a proper place)
@@ -3645,7 +3646,7 @@ void EditorControl()
                     {
                         for (int y = phrase::len_y - 1; y >= cursor_y + phrase_offset_y; y--)
                         {
-                            for (int x = 0; x < cw; x++)
+                            for (int x = 0; x < cw && x + cursor_x < phrase::len_x; x++)
                             {
                                 if (y < (cursor_y + phrase_offset_y) + ch)
                                     phraselist[open_phrase]->arr[y][x + cursor_x] = -1;
@@ -3657,7 +3658,7 @@ void EditorControl()
                     // Paste the clipboard values into the songgrid
                     for (int y = 0; y < ch; y++)
                     {
-                        for (int x = 0; x < cw; x++)
+                        for (int x = 0; x < cw && x + cursor_x < phrase::len_x; x++)
                         {
                             if (y + cursor_y + phrase_offset_y < phrase::len_y && x + cursor_x < phrase::len_x)
                                 phraselist[open_phrase]->arr[y + cursor_y + phrase_offset_y][x + cursor_x] = multi_select_clipboard[y][x];
@@ -3890,11 +3891,11 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_phrase;
-                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
                 int sx = SDL_min(cursor_x, multi_select_start_x);
+                multi_select_clipboard_x = sx;
                 int ex = SDL_max(cursor_x, multi_select_start_x);
                 int sy = SDL_min(cursor_y + phrase_offset_y, multi_select_start_y);
                 int ey = SDL_max(cursor_y + phrase_offset_y, multi_select_start_y);
@@ -3914,7 +3915,7 @@ void EditorControl()
                     for (int x = sx; x <= ex; x++)
                     {
                         // Delete the entry
-                        phraselist[open_phrase]->arr[y + phrase_offset_y][x] = x == 0 ? -9999 : -1;
+                        phraselist[open_phrase]->arr[y][x] = x == 0 ? -9999 : -1;
                     }
                 }
                 // Pull all values below up the amount that the selection box was tall (ey - sy + 1)
@@ -3938,11 +3939,11 @@ void EditorControl()
             {
                 multi_select = false;
                 multi_select_clipboard_type = m_phrase;
-                multi_select_clipboard_x = multi_select_start_x;
                 // Clear the clipboard
                 multi_select_clipboard.clear();
                 // Loop through each cell in the selection box and copy it to the clipboard
                 int sx = SDL_min(cursor_x, multi_select_start_x);
+                multi_select_clipboard_x = sx;
                 int ex = SDL_max(cursor_x, multi_select_start_x);
                 int sy = SDL_min(cursor_y + phrase_offset_y, multi_select_start_y);
                 int ey = SDL_max(cursor_y + phrase_offset_y, multi_select_start_y);
@@ -4776,7 +4777,7 @@ void EditorControl()
         // Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
         if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_table)
         {
-            if (inp->is_a_pressed())
+            if (inp->is_a_pressed() && !multi_select_clipboard.empty())
             {
                 // Because X is not universal in tables, snap to the copied X value for the paste
                 // (Unless it's copying effects in a proper place)
@@ -4794,7 +4795,7 @@ void EditorControl()
                 {
                     for (int y = table::len_y - 1; y >= cursor_y + table_offset_y; y--)
                     {
-                        for (int x = 0; x < cw; x++)
+                        for (int x = 0; x < cw && x + cursor_x < table::len_x; x++)
                         {
                             if (y < (cursor_y + table_offset_y) + ch)
                                 tablelist[open_table]->arr[y][x + cursor_x] = -1;
@@ -4803,10 +4804,10 @@ void EditorControl()
                         }
                     }
                 }
-                // Paste the clipboard values into the songgrid
+                // Paste the clipboard values into the table
                 for (int y = 0; y < ch; y++)
                 {
-                    for (int x = 0; x < cw; x++)
+                    for (int x = 0; x < cw && x + cursor_x < table::len_x; x++)
                     {
                         if (y + cursor_y + table_offset_y < table::len_y && x + cursor_x < table::len_x)
                             tablelist[open_table]->arr[y + cursor_y + table_offset_y][x + cursor_x] = multi_select_clipboard[y][x];
@@ -4959,11 +4960,11 @@ void EditorControl()
         {
             multi_select = false;
             multi_select_clipboard_type = m_table;
-            multi_select_clipboard_x = multi_select_start_x;
             // Clear the clipboard
             multi_select_clipboard.clear();
             // Loop through each cell in the selection box and copy it to the clipboard
             int sx = SDL_min(cursor_x, multi_select_start_x);
+            multi_select_clipboard_x = sx;
             int ex = SDL_max(cursor_x, multi_select_start_x);
             int sy = SDL_min(cursor_y + table_offset_y, multi_select_start_y);
             int ey = SDL_max(cursor_y + table_offset_y, multi_select_start_y);
@@ -5007,11 +5008,11 @@ void EditorControl()
         {
             multi_select = false;
             multi_select_clipboard_type = m_table;
-            multi_select_clipboard_x = multi_select_start_x;
             // Clear the clipboard
             multi_select_clipboard.clear();
             // Loop through each cell in the selection box and copy it to the clipboard
             int sx = SDL_min(cursor_x, multi_select_start_x);
+            multi_select_clipboard_x = sx;
             int ex = SDL_max(cursor_x, multi_select_start_x);
             int sy = SDL_min(cursor_y + table_offset_y, multi_select_start_y);
             int ey = SDL_max(cursor_y + table_offset_y, multi_select_start_y);
@@ -5128,7 +5129,10 @@ void EditorControl()
                         StopAllChannels();
                         ReleaseSound(samplelist[open_sample]->sound_index); // waits until no voice is reading it
                     }
-                    samplelist[open_sample]->sound_index = geptr->AddSound(samplelist[open_sample]->path.c_str());
+                    {
+                        std::scoped_lock lock(audiosampler->batch_mutex, audiosynth->batch_mutex);
+                        samplelist[open_sample]->sound_index = geptr->AddSound(samplelist[open_sample]->path.c_str());
+                    }
 
                     // Preview the audio
                     if (pause_song && inp->is_a_pressed())

@@ -1,4 +1,5 @@
 #include "TrackerTypesAndVariables.h"
+#include "CrashLogger.h"
 #include <list>
 
 // Global pointer definition
@@ -109,7 +110,7 @@ color body_text_b = { {0, 0, 0}, {255, 255, 255} };
 void GameInit()
 {
     // Set fx length
-	fx_length = sizeof(fx) / sizeof(fx[0]);
+    fx_length = sizeof(fx) / sizeof(fx[0]);
 
     // Set UI grid w and h
     song_grid_h = std::min(rowcount, geptr->GetCanvasH() - 4);
@@ -122,22 +123,22 @@ void GameInit()
     chain_grid_w = 2;
     file_display_count = song_grid_h - 6;
 
-	// Init synth
-	audiosynth = new GravityEngine_Synth();
-	audiosampler = new GravityEngine_Sampler();
+    // Init synth
+    audiosynth = new GravityEngine_Synth();
+    audiosampler = new GravityEngine_Sampler();
     global_settings = new settings();
 
     // Init channel sequencers
     for (int i = 0; i < channelcount; i++)
     {
         channellist[i].channelnumber = i;
-		audiosynth->voices.insert(audiosynth->voices.end(), new GravityEngine_Voice());
-		audiosampler->voices.insert(audiosampler->voices.end(), new GravityEngine_Voice());
+        audiosynth->voices.insert(audiosynth->voices.end(), new GravityEngine_Voice());
+        audiosampler->voices.insert(audiosampler->voices.end(), new GravityEngine_Voice());
     }
 
-	// Bind the synth to channel 0
+    // Bind the synth to channel 0
     geptr->BindSynthToChannel(audiosynth, 0);
-	// Bind the sampler to channel 1
+    // Bind the sampler to channel 1
     geptr->BindSamplerToChannel(audiosampler, 1);
 
     // Init song phrase list
@@ -175,7 +176,7 @@ void PreGameLoop()
         std::to_string(channellist[0].step_ptr) + " - " +
         std::to_string(channellist[0].tick_ptr) + "     " + std::to_string(bpm.load()) + " " + debug_string,
         primary_text_a);
-    
+
     // Draw the keyboard if necessary
     if (trckrkb->getStatus())
         trckrkb->drawKeyboard();
@@ -193,8 +194,24 @@ void ExitGameLoop()
     StopSequenceThread();
 }
 
+// The logger passes an absolute path ending in a timestamp (without extension).
+// DoSave handles serialization; it may not be safe after memory corruption.
+static bool SavePanicBackup(const std::filesystem::path& timestampPath)
+{
+    std::string name = file_name.empty() ? "Untitled" : file_name;
+    // Keep the filename safe and prevent path traversal.
+    for (char& c : name)
+        if (c == '/' || c == '\\' || c == ':' || c == '*' || c == '?' ||
+            c == '"' || c == '<' || c == '>' || c == '|') c = '_';
+    std::filesystem::path target = timestampPath.parent_path() /
+        (name + "_" + timestampPath.filename().string() + file_ext);
+    return DoSave(target.string());
+}
+
 int main()
 {
+    CrashLogger::SetPanicSaveCallback(&SavePanicBackup);
+    CrashLogger::Install();
     // Init engine - 128x72 is generally the largest you can get and still maintain good performance
     auto cw = 96 / 2 + 1;
     auto ch = 54 / 2;

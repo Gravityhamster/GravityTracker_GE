@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\..\..\..\Downloads\CrashLogger.h" />
     <ClInclude Include="GravityEngineSDL.h" />
     <ClInclude Include="GravityEngineTypes.h" />
     <ClInclude Include="GravitySamplerSDL.h" />

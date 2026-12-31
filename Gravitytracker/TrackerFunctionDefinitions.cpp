@@ -2872,7 +2872,7 @@ void EditorControl()
             // Paste multi select clipboard - You can only paste the multi select clipboard into the same context from which it was copied
             if (inp->is_select_down() && inp->is_a_down() && !multi_select && multi_select_clipboard_type == m_song)
             {
-                if (inp->is_a_pressed()) //&& !multi_select_clipboard.empty())
+                if (inp->is_a_pressed() && !multi_select_clipboard.empty())
                 {
                     // Get the dimensions of the clipboard
                     int cw = multi_select_clipboard[0].size();

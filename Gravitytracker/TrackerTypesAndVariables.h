@@ -617,6 +617,24 @@ public:
         }
     }
 
+    // Reset channel vars
+    void reset_channel_vars()
+    {
+        playing_freq = -9999;
+        playing_instrument = -1;
+        playing_channel = -1;
+        playing_chain = -1;
+        playing_phrase = -1;
+        playing_table = -1;
+        phrase_ptr = 0;
+        step_ptr = 0;
+        tick_ptr = 0;
+        ticknumber = 0;
+        delay_ticks = 0;
+        delay_tick_offsetter = 0;
+        catchup_ticks = 0;
+    }
+
     // Prepare for playing the song
     // int start_point : Where to start in the channel's chain list
     bool init_song_play(int start_point)
@@ -628,14 +646,7 @@ public:
         }
 
         chain_ptr = start_point;
-        playing_table = -1;
-        phrase_ptr = 0;
-        step_ptr = 0;
-        tick_ptr = 0;
-        ticknumber = 0;
-        delay_ticks = 0;
-        delay_tick_offsetter = 0;
-        catchup_ticks = 0;
+        reset_channel_vars();
         first_delay_passed = true;
         bool first = true;
 

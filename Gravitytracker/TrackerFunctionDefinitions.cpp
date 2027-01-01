@@ -3142,7 +3142,7 @@ void EditorControl()
                 channellist[playing_channel].chain_ptr = open_chain_index;
                 channellist[playing_channel].playing_chain = open_chain;
                 channellist[playing_channel].phrase_ptr = cursor_y + chain_offset_y;
-                channellist[playing_channel].playing_phrase = chainlist[open_chain]->arr[cursor_y + chain_offset_y];
+                channellist[playing_channel].playing_phrase = -1;
                 channellist[playing_channel].step_ptr = 0;
                 channellist[playing_channel].tick_ptr = 0;
                 channellist[playing_channel].playing_table = -1;

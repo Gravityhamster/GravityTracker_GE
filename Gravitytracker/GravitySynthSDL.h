@@ -568,9 +568,9 @@ public:
                 voices[voice_index]->stg_swpd_freq = voices[voice_index]->stg_swpd_freq * (voices[voice_index]->pitch_freq + 1); // Stage the new freq change
             if (voices[voice_index]->pitch_freq < 0)
                 voices[voice_index]->stg_swpd_freq = voices[voice_index]->stg_swpd_freq / (abs(voices[voice_index]->pitch_freq) + 1); // Stage the new freq change
-            auto freq_swp_ofst = voices[voice_index]->stg_swpd_freq - voices[voice_index]->stg_base_freq;
-            (*new_freq) += freq_swp_ofst;
         }
+        auto freq_swp_ofst = voices[voice_index]->stg_swpd_freq - voices[voice_index]->stg_base_freq; // Keep past swp even if the current swp is 0
+        (*new_freq) += freq_swp_ofst;
         // Step volume
         if (voices[voice_index]->volume_freq != 0)
         {
